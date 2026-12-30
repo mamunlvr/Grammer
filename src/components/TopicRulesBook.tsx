@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, BookOpen } from 'lucide-react';
+import { ArrowLeftRight, ArrowUpRight, BookOpen } from 'lucide-react';
 import type { GapRuleGroup } from '../data/prepositionData';
 import { RfvRulesSheet } from './RfvRulesSheet';
 import {
@@ -32,6 +32,7 @@ interface TopicRulesBookProps {
   groups: GapRuleGroup[];
   totalExamples: number;
   onJumpToRule: (idOrCode: string) => void;
+  onOpenAlternativeRules?: () => void;
   showRfvQuickSheetToggle?: boolean;
 }
 
@@ -41,6 +42,7 @@ export function TopicRulesBook({
   groups,
   totalExamples,
   onJumpToRule,
+  onOpenAlternativeRules,
   showRfvQuickSheetToggle = false,
 }: TopicRulesBookProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -146,7 +148,11 @@ export function TopicRulesBook({
             </button>
           </div>
         </div>
-        <RfvRulesSheet groups={groups} onJumpToRule={onJumpToRule} />
+        <RfvRulesSheet
+          groups={groups}
+          onJumpToRule={onJumpToRule}
+          onOpenAlternativeRules={onOpenAlternativeRules}
+        />
       </div>
     );
   }
@@ -189,6 +195,18 @@ export function TopicRulesBook({
                   ১/২ পৃষ্ঠা শর্ট শিট
                 </button>
               </div>
+            ) : null}
+
+            {onOpenAlternativeRules ? (
+              <button
+                type="button"
+                onClick={onOpenAlternativeRules}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#9A3412]/35 bg-[#FFF7ED] hover:bg-[#FFEDD5] text-[#9A3412] text-[13.5px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                title="সূত্রভিত্তিক Alternative Rules, সব সংযুক্ত উদাহরণ ও অনুশীলন দেখুন"
+              >
+                <ArrowLeftRight className="w-4 h-4" />
+                <span className="font-en">Alternative Rules</span>
+              </button>
             ) : null}
 
             <PrintTemplateButton

@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, AlertTriangle, BookOpen } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, ChevronUp, AlertTriangle, BookOpen } from 'lucide-react';
 import type { RuleGroup, SentenceTarget } from '../data/grammarData';
 import { ExampleCard } from './ExampleCard';
 import { BookmarkButton } from './BookmarkButton';
@@ -11,6 +11,7 @@ interface RuleGroupSectionProps {
   revealedIds: Record<string, boolean>;
   hiddenIds: Record<string, boolean>;
   onToggleItemReveal: (id: string) => void;
+  onOpenAltRule?: (ruleCode: string) => void;
   isFlashing?: boolean;
   searchQuery?: string;
 }
@@ -38,6 +39,7 @@ export function RuleGroupSection({
   revealedIds,
   hiddenIds,
   onToggleItemReveal,
+  onOpenAltRule,
   isFlashing = false,
   searchQuery,
 }: RuleGroupSectionProps) {
@@ -84,6 +86,17 @@ export function RuleGroupSection({
           </div>
 
           <div className="no-print shrink-0 flex items-center gap-2">
+            {onOpenAltRule ? (
+              <button
+                type="button"
+                onClick={() => onOpenAltRule(group.code)}
+                className="hidden sm:inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#9A3412] bg-[#FFF7ED] hover:bg-[#FFEDD5] px-2.5 py-1.5 rounded-md border border-[#FED7AA] transition-colors cursor-pointer whitespace-nowrap"
+                title={`${group.code} এর Alternative Rule দেখুন`}
+              >
+                <ArrowLeftRight className="w-3.5 h-3.5" />
+                <span className="font-en">Alt Rule</span>
+              </button>
+            ) : null}
             <BookmarkButton
               item={{
                 id: `cs-rule-${group.id}`,

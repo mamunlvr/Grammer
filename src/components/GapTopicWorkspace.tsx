@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import {
   ArrowLeft,
+  ArrowLeftRight,
   BookOpen,
   ChevronDown,
   ChevronLeft,
@@ -13,7 +14,6 @@ import {
   FileText,
   Info,
   List,
-  Printer,
   Search,
   AlertTriangle,
   BarChart3,
@@ -26,6 +26,7 @@ import { buildRfvWordBox, getRfvAnswerMeaningBn } from '../data/rfvWordBox';
 import { BoardStatsModal } from './BoardStatsModal';
 import { PracticeGeneratorPanel } from './PracticeGeneratorPanel';
 import { TopicRulesBook } from './TopicRulesBook';
+import { TopicAlternativeRulesPanel } from './TopicAlternativeRulesPanel';
 import { ScrollEdgeButton } from './ScrollEdgeButton';
 import { ThemeToggle } from '../utils/themeContext';
 import { BookmarkButton } from './BookmarkButton';
@@ -455,7 +456,7 @@ interface GapTopicWorkspaceProps {
   onOpenQuiz?: (topic?: 'verbs' | 'changing' | 'mixed') => void;
 }
 
-type WorkspaceMode = 'rules' | 'passages' | 'sheet';
+type WorkspaceMode = 'rules' | 'passages' | 'sheet' | 'alternative';
 
 function matchesGapSearch(group: GapRuleGroup, q: string): GapRuleGroup | null {
   const query = q.trim().toLowerCase();
@@ -518,6 +519,7 @@ export function GapTopicWorkspace({
   const [statsOpen, setStatsOpen] = useState(false);
   const [activeRuleId, setActiveRuleId] = useState<string | null>(null);
   const [flashingRuleId, setFlashingRuleId] = useState<string | null>(null);
+  const [altFocusCode, setAltFocusCode] = useState<string | null>(null);
 
   const ruleByCode = useMemo(() => {
     const map: Record<string, GapRuleGroup> = {};
@@ -622,6 +624,19 @@ export function GapTopicWorkspace({
       const el = document.getElementById(`rule-${target.id}`);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
+  };
+
+  const handleOpenAltRules = (ruleCode?: string) => {
+    setAltFocusCode(ruleCode || null);
+    setMode('alternative');
+    if (ruleCode) {
+      window.setTimeout(() => {
+        const el = document.getElementById(`alt-rule-${ruleCode}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 90);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleSelectPassage = (setNo: number) => {
@@ -1049,7 +1064,7 @@ export function GapTopicWorkspace({
   return (
     <div className="min-h-screen bg-[#F6F6F2] text-[#141923]">
       {/* Print-only Title */}
-      {mode !== 'sheet' ? (
+      {mode !== 'sheet' && mode !== 'alternative' ? (
         <div className="hidden print-only border-b border-[#0F172A] pb-3 mb-5">
           <h1 className="text-[18pt] font-bold">
             {questionNoLabel} — {title}
@@ -1166,6 +1181,23 @@ export function GapTopicWorkspace({
               <span className="font-en">Rules</span>
             </button>
 
+            <button
+              type="button"
+              onClick={() =>
+                mode === 'alternative' ? setMode('rules') : handleOpenAltRules()
+              }
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[13px] font-semibold border whitespace-nowrap cursor-pointer transition-colors ${
+                mode === 'alternative'
+                  ? 'bg-[#9A3412] text-white border-[#9A3412]'
+                  : 'bg-white text-[#9A3412] border-[#9A3412]/35 hover:bg-[#FFF7ED]'
+              }`}
+              title="সূত্রভিত্তিক Alternative Rules, সব উদাহরণ ও অনুশীলন দেখুন"
+            >
+              <ArrowLeftRight className="w-3.5 h-3.5" />
+              <span className="font-en sm:hidden">Alt Rules</span>
+              <span className="font-en hidden sm:inline">Alternative Rules</span>
+            </button>
+
             <SettingsButton />
             <PrintTemplateButton
               variant="icon"
@@ -1175,7 +1207,7 @@ export function GapTopicWorkspace({
         </div>
 
         {/* Dedicated Horizontal Scrollable Rule Strip */}
-        {mode !== 'sheet' ? (
+        {mode !== 'sheet' && mode !== 'alternative' ? (
           <div className="border-t border-[#EEF0F3] bg-[#FAFAF8]">
             <div className="max-w-[1420px] mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
               {groups.map((g) => (
@@ -1207,7 +1239,21 @@ export function GapTopicWorkspace({
             groups={groups}
             totalExamples={counts.total}
             onJumpToRule={handleJumpToRule}
+            onOpenAlternativeRules={() => handleOpenAltRules()}
             showRfvQuickSheetToggle={showWordBox}
+          />
+        ) : mode === 'alternative' ? (
+          <TopicAlternativeRulesPanel
+            questionNoLabel={questionNoLabel}
+            title={title}
+            groups={groups}
+            accentText={t.accentText}
+            initialRuleCode={altFocusCode}
+            onJumpToRule={handleJumpToRule}
+            onOpenRulesBook={() => {
+              setMode('sheet');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         ) : mode === 'rules' ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -1286,6 +1332,15 @@ export function GapTopicWorkspace({
                       <BookOpen className="w-3.5 h-3.5" />
                       <span className="font-en">Rules ({counts.rules})</span>
                       <span>ও প্রিন্ট</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOpenAltRules()}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#9A3412]/35 bg-[#FFF7ED] hover:bg-[#FFEDD5] text-[#9A3412] text-[13px] font-semibold transition-colors cursor-pointer"
+                      title={`${title} এর সূত্রভিত্তিক Alternative Rules দেখুন`}
+                    >
+                      <ArrowLeftRight className="w-3.5 h-3.5" />
+                      <span className="font-en">Alternative Rules</span>
                     </button>
                   </div>
                 </div>
@@ -1404,6 +1459,15 @@ export function GapTopicWorkspace({
                             </div>
 
                             <div className="no-print shrink-0 flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenAltRules(group.code)}
+                                className="hidden sm:inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#9A3412] bg-[#FFF7ED] hover:bg-[#FFEDD5] px-2.5 py-1.5 rounded-md border border-[#FED7AA] transition-colors cursor-pointer whitespace-nowrap"
+                                title={`${group.code} এর Alternative Rule ও দ্রুত রিভিশন দেখুন`}
+                              >
+                                <ArrowLeftRight className="w-3.5 h-3.5" />
+                                <span className="font-en">Alt Rule</span>
+                              </button>
                               <BookmarkButton
                                 item={{
                                   id: `gap-rule-${group.id}`,

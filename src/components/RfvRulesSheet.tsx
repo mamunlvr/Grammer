@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, CheckCircle2, AlertTriangle } from 'lucide-react';
 import type { GapRuleGroup } from '../data/prepositionData';
 import { PrintTemplateButton } from './PrintControls';
 
@@ -174,9 +174,14 @@ const RFV_SIMPLE_RULES: SimpleRuleSheetItem[] = [
 interface RfvRulesSheetProps {
   groups: GapRuleGroup[];
   onJumpToRule: (code: string) => void;
+  onOpenAlternativeRules?: () => void;
 }
 
-export function RfvRulesSheet({ groups, onJumpToRule }: RfvRulesSheetProps) {
+export function RfvRulesSheet({
+  groups,
+  onJumpToRule,
+  onOpenAlternativeRules,
+}: RfvRulesSheetProps) {
   const [printPages, setPrintPages] = useState<'1p' | '2p'>('2p');
   const countMap = new Map(groups.map((g) => [g.code, g.count]));
 
@@ -220,6 +225,18 @@ export function RfvRulesSheet({ groups, onJumpToRule }: RfvRulesSheetProps) {
               ২ পৃষ্ঠা (সহজ ও বড়)
             </button>
           </div>
+
+          {onOpenAlternativeRules ? (
+            <button
+              type="button"
+              onClick={onOpenAlternativeRules}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#9A3412]/35 bg-[#FFF7ED] hover:bg-[#FFEDD5] text-[#9A3412] text-[13.5px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              title="Alternative Rules, সব সংযুক্ত উদাহরণ ও অনুশীলন দেখুন"
+            >
+              <ArrowLeftRight className="w-4 h-4" />
+              <span className="font-en">Alternative Rules</span>
+            </button>
+          ) : null}
 
           <PrintTemplateButton
             variant="solid"

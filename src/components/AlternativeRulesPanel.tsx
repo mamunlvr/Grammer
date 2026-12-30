@@ -22,6 +22,7 @@ import { PrintTemplateButton } from './PrintControls';
 interface AlternativeRulesPanelProps {
   onJumpToRule: (ruleId: string, targetType?: SentenceTarget) => void;
   onOpenRulesBook: () => void;
+  initialRuleCode?: string | null;
 }
 
 const RULE_GROUP_BY_ID: Record<string, RuleGroup> = Object.fromEntries(
@@ -270,11 +271,12 @@ function AlternativeRuleCard({
 export function AlternativeRulesPanel({
   onJumpToRule,
   onOpenRulesBook,
+  initialRuleCode = null,
 }: AlternativeRulesPanelProps) {
   const [selectedDirection, setSelectedDirection] = useState<'all' | AlternativeDirectionId>(
-    'simple_to_complex',
+    initialRuleCode ? 'all' : 'simple_to_complex',
   );
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialRuleCode || '');
 
   const structuralDirs = useMemo(
     () => ALTERNATIVE_DIRECTIONS.filter((d) => d.group === 'structural'),

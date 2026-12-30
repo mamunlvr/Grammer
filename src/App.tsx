@@ -218,6 +218,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('simple');
   const [lastCategory, setLastCategory] = useState<SentenceTarget>('simple');
   const [rulesScope, setRulesScope] = useState<SentenceTarget | 'all'>('all');
+  const [altFocusCode, setAltFocusCode] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const [globalHideAnswers, setGlobalHideAnswers] = useState(false);
@@ -339,7 +340,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openAlternativeRules = () => {
+  const openAlternativeRules = (ruleCode?: string) => {
+    setAltFocusCode(ruleCode || null);
     setView('changing');
     setActiveTab('alternative');
     setSearchQuery('');
@@ -991,7 +993,7 @@ export default function App() {
                 </span>
                 <button
                   type="button"
-                  onClick={openAlternativeRules}
+                  onClick={() => openAlternativeRules()}
                   className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#9A3412] hover:underline cursor-pointer"
                 >
                   <ArrowLeftRight className="w-4 h-4" />
@@ -1266,10 +1268,12 @@ export default function App() {
           <PdfOverviewPanel
             initialCategory={rulesScope}
             onJumpToRule={handleJumpToChangingRule}
-            onOpenAlternativeRules={openAlternativeRules}
+            onOpenAlternativeRules={() => openAlternativeRules()}
           />
         ) : activeTab === 'alternative' ? (
           <AlternativeRulesPanel
+            key={altFocusCode || 'alt-all'}
+            initialRuleCode={altFocusCode}
             onJumpToRule={handleJumpToChangingRule}
             onOpenRulesBook={() => openRules('all')}
           />
@@ -1342,16 +1346,27 @@ export default function App() {
                       {visibleGroups.length}টি বিশুদ্ধ নিয়ম · {visibleExampleCount}টি উদাহরণ
                     </span>
                     {currentMeta ? (
-                      <button
-                        type="button"
-                        onClick={() => openRules(currentMeta.id)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#1E3A8A]/30 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1E3A8A] text-[13px] font-semibold transition-colors cursor-pointer"
-                        title={`${currentMeta.label} এর সব Rules ও প্রিন্ট অপশন দেখুন`}
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span className="font-en">{currentMeta.label} Rules</span>
-                        <span>ও প্রিন্ট</span>
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => openRules(currentMeta.id)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#1E3A8A]/30 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1E3A8A] text-[13px] font-semibold transition-colors cursor-pointer"
+                          title={`${currentMeta.label} এর সব Rules ও প্রিন্ট অপশন দেখুন`}
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span className="font-en">{currentMeta.label} Rules</span>
+                          <span>ও প্রিন্ট</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openAlternativeRules()}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#9A3412]/35 bg-[#FFF7ED] hover:bg-[#FFEDD5] text-[#9A3412] text-[13px] font-semibold transition-colors cursor-pointer"
+                          title="দিকভিত্তিক Alternative Rules, সংগ্রহীত উদাহরণ ও অনুশীলন দেখুন"
+                        >
+                          <ArrowLeftRight className="w-3.5 h-3.5" />
+                          <span className="font-en">Alternative Rules</span>
+                        </button>
+                      </>
                     ) : null}
                   </div>
                 </div>
@@ -1457,6 +1472,7 @@ export default function App() {
                       revealedIds={revealedIds}
                       hiddenIds={hiddenIds}
                       onToggleItemReveal={handleToggleItemReveal}
+                      onOpenAltRule={openAlternativeRules}
                       isFlashing={flashingRuleId === group.id}
                       searchQuery={searchQuery}
                     />
