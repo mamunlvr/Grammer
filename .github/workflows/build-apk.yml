@@ -34,18 +34,58 @@ jobs:
       - name: Configure Android SDK
         shell: bash
         run: |
-          set +o pipefail
+          set -euo pipefail
           SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           if [ ! -d "$SDK_DIR" ]; then
             SDK_DIR="$HOME/android-sdk"
             mkdir -p "$SDK_DIR"
           fi
-          echo "Using ANDROID_HOME=$SDK_DIR"
+
           echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "$SDK_DIR/platform-tools" >> "$GITHUB_PATH"
+
+          echo "Using ANDROID_HOME=$SDK_DIR (user=$(id -un))"
+          echo "Existing platforms:"
+          ls -1 "$SDK_DIR/platforms" 2>/dev/null || echo "  (none)"
+          echo "Existing build-tools:"
+          ls -1 "$SDK_DIR/build-tools" 2>/dev/null || echo "  (none)"
+
+          MISSING=()
+          [ -x "$SDK_DIR/platform-tools/adb" ] || MISSING+=("platform-tools")
+          [ -d "$SDK_DIR/platforms/android-35" ] || MISSING+=("platforms;android-35")
+          [ -d "$SDK_DIR/build-tools/35.0.0" ] || MISSING+=("build-tools;35.0.0")
+          NEEDS_LICENSE=0
+          [ -f "$SDK_DIR/licenses/android-sdk-license" ] || NEEDS_LICENSE=1
+
+          if [ "${#MISSING[@]}" -eq 0 ] && [ "$NEEDS_LICENSE" -eq 0 ]; then
+            echo "All required Android SDK 35 components and license are already present."
+            exit 0
+          fi
+
+          if [ "${#MISSING[@]}" -gt 0 ]; then
+            echo "Missing SDK components: ${MISSING[*]}"
+          fi
+
+          RUN_AS=()
+          if [ ! -w "$SDK_DIR" ]; then
+            if command -v sudo >/dev/null 2>&1; then
+              echo "SDK directory is not writable by $(id -un); using sudo for SDK setup."
+              RUN_AS=(sudo env "JAVA_HOME=${JAVA_HOME:-}" "PATH=$PATH")
+            else
+              echo "SDK directory is not writable and sudo is unavailable; using $HOME/android-sdk."
+              SDK_DIR="$HOME/android-sdk"
+              mkdir -p "$SDK_DIR"
+              echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+              echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+              echo "$SDK_DIR/platform-tools" >> "$GITHUB_PATH"
+              MISSING=("platform-tools" "platforms;android-35" "build-tools;35.0.0")
+              NEEDS_LICENSE=1
+            fi
+          fi
 
           SDKMANAGER=""
-          if [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
+          if [ -e "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
             SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
           else
             FOUND="$(find "$SDK_DIR/cmdline-tools" -maxdepth 3 -name sdkmanager -type f 2>/dev/null | head -n 1 || true)"
@@ -56,25 +96,32 @@ jobs:
 
           if [ -z "$SDKMANAGER" ]; then
             echo "Downloading Android command-line tools..."
-            mkdir -p "$SDK_DIR/cmdline-tools"
+            "${RUN_AS[@]}" mkdir -p "$SDK_DIR/cmdline-tools"
             curl -fsSL -o /tmp/cmdline-tools.zip \
               "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
-            rm -rf /tmp/cmdline-tools-extract "$SDK_DIR/cmdline-tools/latest"
+            rm -rf /tmp/cmdline-tools-extract
             unzip -q /tmp/cmdline-tools.zip -d /tmp/cmdline-tools-extract
-            mv /tmp/cmdline-tools-extract/cmdline-tools "$SDK_DIR/cmdline-tools/latest"
+            "${RUN_AS[@]}" rm -rf "$SDK_DIR/cmdline-tools/latest"
+            "${RUN_AS[@]}" mv /tmp/cmdline-tools-extract/cmdline-tools "$SDK_DIR/cmdline-tools/latest"
             rm -rf /tmp/cmdline-tools.zip /tmp/cmdline-tools-extract
             SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
           fi
 
-          chmod +x "$SDKMANAGER"
+          if [ ! -x "$SDKMANAGER" ]; then
+            "${RUN_AS[@]}" chmod +x "$SDKMANAGER"
+          fi
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
-          echo "$SDK_DIR/platform-tools" >> "$GITHUB_PATH"
 
-          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" --sdk_root="$SDK_DIR" \
-            "platform-tools" \
-            "platforms;android-35" \
-            "build-tools;35.0.0"
+          if [ "$NEEDS_LICENSE" -eq 1 ]; then
+            set +o pipefail
+            yes | "${RUN_AS[@]}" "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
+            set -o pipefail
+          fi
+
+          if [ "${#MISSING[@]}" -gt 0 ]; then
+            "${RUN_AS[@]}" "$SDKMANAGER" --sdk_root="$SDK_DIR" "${MISSING[@]}"
+          fi
+          echo "Android SDK 35 setup completed cleanly."
 
       - name: Verify Node & Java versions
         run: |
