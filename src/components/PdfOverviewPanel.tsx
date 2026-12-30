@@ -3,8 +3,6 @@ import {
   ArrowLeftRight,
   ArrowUpRight,
   BookOpen,
-  FileCode2,
-  Printer,
 } from 'lucide-react';
 import { RULE_GROUPS, type SentenceTarget } from '../data/grammarData';
 import {
@@ -20,13 +18,14 @@ import {
   FREQUENCY_META,
   RuleCopyButton,
   RulesFilterBar,
-  RulesPdfButton,
   classifyDifficulty,
   classifyFrequency,
   type RuleDifficulty,
   type RuleFrequency,
 } from './RuleBookControls';
 import { highlightText } from '../utils/highlightText';
+import { applyTemplateToIframe, useSettings } from '../utils/settingsContext';
+import { PrintTemplateButton } from './PrintControls';
 
 const RULE_COUNT_BY_ID = new Map<string, number>(
   RULE_GROUPS.map((g) => [g.id, g.count]),
@@ -322,6 +321,7 @@ export function PdfOverviewPanel({
   onJumpToRule,
   onOpenAlternativeRules,
 }: PdfOverviewPanelProps) {
+  const { settings } = useSettings();
   const [selectedScope, setSelectedScope] = useState<RulesScope>(initialCategory);
   const [filterText, setFilterText] = useState('');
   const [difficultyFilter, setDifficultyFilter] = useState<RuleDifficulty>('all');
@@ -335,6 +335,7 @@ export function PdfOverviewPanel({
   const handlePrintExactHtml = () => {
     const win = rawHtmlIframeRef.current?.contentWindow;
     if (win) {
+      applyTemplateToIframe(win, settings);
       win.focus();
       win.print();
     }
@@ -460,34 +461,19 @@ export function PdfOverviewPanel({
               </button>
             ) : null}
 
-            <button
-              type="button"
-              onClick={handlePrintExactHtml}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13.5px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              title="আপলোড করা হুবহু ১৫ পৃষ্ঠার HTML ফাইলটি প্রিন্ট বা PDF সেভ করুন"
-            >
-              <FileCode2 className="w-4 h-4" />
-              <span>হুবহু HTML (১৫ পৃষ্ঠা) প্রিন্ট / PDF</span>
-            </button>
-
-            <RulesPdfButton
-              onClick={handlePrintCurrentView}
-              label={selectedScope === 'raw_html' ? 'A4 HTML PDF' : 'A4 PDF ডাউনলোড'}
+            <PrintTemplateButton
+              variant="solid"
+              onPrint={handlePrintExactHtml}
+              label="হুবহু HTML (১৫ পৃষ্ঠা)"
+              title="টেম্পলেট বেছে নিয়ে মূল ১৫ পৃষ্ঠার HTML প্রিন্ট বা PDF সেভ করুন"
             />
 
-            <button
-              type="button"
-              onClick={handlePrintCurrentView}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#1E3A8A] bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1E3A8A] text-[13.5px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              title="বর্তমান ফিল্টার করা Rules শীটটি প্রিন্ট বা PDF সেভ করুন"
-            >
-              <Printer className="w-4 h-4" />
-              <span>
-                {selectedScope === 'raw_html'
-                  ? 'এই HTML প্রিন্ট / PDF'
-                  : 'এই Rules প্রিন্ট / PDF'}
-              </span>
-            </button>
+            <PrintTemplateButton
+              variant="teal"
+              onPrint={handlePrintCurrentView}
+              label={selectedScope === 'raw_html' ? 'A4 HTML PDF' : 'A4 PDF / প্রিন্ট'}
+              title="টেম্পলেট বেছে নিয়ে বর্তমান Rules শীটটি প্রিন্ট বা PDF সেভ করুন"
+            />
           </div>
         </div>
 
@@ -552,14 +538,13 @@ export function PdfOverviewPanel({
             <span className="font-semibold text-[#0F172A]">
               মূল HTML ডকুমেন্ট — Rules of Changing Structural Sentences (পৃষ্ঠা ১–১৫, A4 বর্ডারযুক্ত)
             </span>
-            <button
-              type="button"
-              onClick={handlePrintExactHtml}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#0F172A] text-white text-[12.5px] font-bold hover:bg-[#1E293B] cursor-pointer"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              <span>সরাসরি প্রিন্ট / PDF</span>
-            </button>
+            <PrintTemplateButton
+              variant="solid"
+              compact
+              onPrint={handlePrintExactHtml}
+              label="সরাসরি প্রিন্ট / PDF"
+              title="টেম্পলেট বেছে নিয়ে মূল ১৫ পৃষ্ঠার HTML প্রিন্ট বা PDF সেভ করুন"
+            />
           </div>
         ) : null}
         <iframe

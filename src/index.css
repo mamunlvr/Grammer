@@ -372,46 +372,200 @@ html.dark mark.search-hl {
     line-height: 1.38 !important;
   }
 
-  /* Changing Sentences Rules Book — Framed A4 Print */
+  /* Changing Sentences Rules Book — Base Framed Print */
   .rules-book-print {
     background: #FFFFFF !important;
     color: #000000 !important;
-    border: 1.25pt solid #000000 !important;
     padding: 8mm 10mm !important;
     box-shadow: none !important;
     border-radius: 0 !important;
   }
-  .rules-book-banner {
-    background: #000000 !important;
-    color: #FFFFFF !important;
-    padding: 6px 12px !important;
-    margin-bottom: 10px !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
   .rules-book-card {
     break-inside: avoid;
     page-break-inside: avoid;
-    border-color: #D1D5DB !important;
     background: #FFFFFF !important;
     box-shadow: none !important;
-  }
-  .rules-mk-solid {
-    background: #000000 !important;
-    color: #FFFFFF !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  .rules-ex-grid {
-    background: #F3F4F6 !important;
-    border: 1px solid #D1D5DB !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
   mark.search-hl {
     background-color: #FEF08A !important;
     color: #000000 !important;
   }
+
+  /* Dynamic Print Font Sizes */
+  html[data-print-font="small"] body {
+    font-size: 9pt !important;
+  }
+  html[data-print-font="medium"] body {
+    font-size: 10.5pt !important;
+  }
+  html[data-print-font="large"] body {
+    font-size: 12pt !important;
+  }
+
+  /* Dynamic Print Content Toggles */
+  html[data-print-explanations="hide"] .print-explanation {
+    display: none !important;
+  }
+  html[data-print-bangla="hide"] .print-bangla {
+    display: none !important;
+  }
+  html[data-print-banner="hide"] .rules-book-banner,
+  html[data-print-banner="hide"] .rfv-sheet-header {
+    display: none !important;
+  }
+
+  /* === TEMPLATE 1: PREMIUM BLACK & WHITE (Default) === */
+  html[data-print-template="premium_bw"] .rules-book-print {
+    border: 1.5pt solid #000000 !important;
+    outline: 0.5pt solid #000000 !important;
+    outline-offset: -3pt !important;
+  }
+  html[data-print-template="premium_bw"] .rules-book-banner {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    padding: 7px 14px !important;
+    margin-bottom: 10px !important;
+    letter-spacing: 0.02em !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_bw"] .rules-book-card {
+    border: 1pt solid #9CA3AF !important;
+    border-left: 3pt solid #000000 !important;
+  }
+  html[data-print-template="premium_bw"] .rules-mk-solid {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_bw"] .rules-ex-grid {
+    background: #F3F4F6 !important;
+    border: 1pt solid #9CA3AF !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_bw"] .print-card {
+    border: 1pt solid #374151 !important;
+    border-left: 3pt solid #000000 !important;
+  }
+  html[data-print-template="premium_bw"] .rfv-badge,
+  html[data-print-template="premium_bw"] .rfv-checklist {
+    background: #F3F4F6 !important;
+    color: #000000 !important;
+    border: 1pt solid #374151 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_bw"] table thead tr {
+    background: #E5E7EB !important;
+    color: #000000 !important;
+    border-bottom: 1.5pt solid #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_bw"] .print-card * {
+    color: #111827 !important;
+  }
+
+  /* === TEMPLATE 2: PREMIUM COLORFUL === */
+  html[data-print-template="premium_color"] .rules-book-print {
+    border: 1.5pt solid #1E3A8A !important;
+    border-radius: 6pt !important;
+  }
+  html[data-print-template="premium_color"] .rules-book-banner {
+    background: linear-gradient(90deg, #1E3A8A 0%, #0F766E 100%) !important;
+    color: #FFFFFF !important;
+    padding: 8px 16px !important;
+    margin-bottom: 12px !important;
+    border-radius: 5pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_color"] .rules-book-card {
+    border: 1pt solid #BFDBFE !important;
+    border-left: 3.5pt solid #1E3A8A !important;
+    border-radius: 5pt !important;
+    background: #FFFFFF !important;
+  }
+  html[data-print-template="premium_color"] .rules-mk-solid {
+    background: #1E3A8A !important;
+    color: #FFFFFF !important;
+    border-radius: 3pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_color"] .rules-ex-grid {
+    background: #F0FDFA !important;
+    border: 1pt solid #99F6E4 !important;
+    border-radius: 4pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_color"] .print-card {
+    border: 1pt solid #CBD5E1 !important;
+    border-left: 3.5pt solid #0F766E !important;
+    border-radius: 5pt !important;
+  }
+  html[data-print-template="premium_color"] .print-explanation {
+    background: #EFF6FF !important;
+    border-color: #BFDBFE !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_color"] .rfv-sheet-header {
+    border-bottom: 2.5pt solid #0F766E !important;
+  }
+  html[data-print-template="premium_color"] .rfv-badge,
+  html[data-print-template="premium_color"] .rfv-checklist {
+    background: #ECFDF5 !important;
+    color: #064E3B !important;
+    border: 1pt solid #6EE7B7 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_color"] table thead tr {
+    background: #EFF6FF !important;
+    color: #1E3A8A !important;
+    border-bottom: 1.5pt solid #1E3A8A !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* === TEMPLATE 3: SIMPLE BLACK & WHITE (Ink Saver) === */
+  html[data-print-template="simple_bw"] .rules-book-print,
+  html[data-print-template="simple_bw"] .print-card,
+  html[data-print-template="simple_bw"] .rules-book-card,
+  html[data-print-template="simple_bw"] .rules-ex-grid,
+  html[data-print-template="simple_bw"] .rules-book-banner,
+  html[data-print-template="simple_bw"] .rules-mk-solid,
+  html[data-print-template="simple_bw"] .rfv-badge,
+  html[data-print-template="simple_bw"] .rfv-checklist,
+  html[data-print-template="simple_bw"] table thead tr {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #666666 !important;
+    box-shadow: none !important;
+  }
+  html[data-print-template="simple_bw"] .rules-book-banner {
+    border: 1pt solid #000000 !important;
+    margin-bottom: 8px !important;
+  }
+  html[data-print-template="simple_bw"] .rules-mk-solid {
+    border: 1pt solid #000000 !important;
+  }
+  html[data-print-template="simple_bw"] * {
+    color: #000000 !important;
+    background-image: none !important;
+  }
+}
+
+/* On-screen reading font scale from Settings */
+html[data-reading-scale="large"] {
+  font-size: 18px;
+}
+html[data-reading-scale="xlarge"] {
+  font-size: 19.5px;
 }
 
 /* Dark mode support for Rules book example boxes */

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Printer, ArrowRight, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, AlertTriangle } from 'lucide-react';
 import type { GapRuleGroup } from '../data/prepositionData';
+import { PrintTemplateButton } from './PrintControls';
 
 interface SimpleRuleSheetItem {
   code: string;
@@ -220,14 +221,11 @@ export function RfvRulesSheet({ groups, onJumpToRule }: RfvRulesSheetProps) {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F172A] text-white text-[14px] font-semibold hover:bg-[#1E293B] cursor-pointer transition-colors"
-          >
-            <Printer className="w-4 h-4" />
-            <span>প্রিন্ট / PDF ({printPages === '1p' ? '১ পৃষ্ঠা' : '২ পৃষ্ঠা'})</span>
-          </button>
+          <PrintTemplateButton
+            variant="solid"
+            label={`প্রিন্ট / PDF (${printPages === '1p' ? '১ পৃষ্ঠা' : '২ পৃষ্ঠা'})`}
+            title="টেম্পলেট বেছে নিয়ে RFV শর্ট শিট প্রিন্ট বা PDF সেভ করুন"
+          />
         </div>
       </div>
 

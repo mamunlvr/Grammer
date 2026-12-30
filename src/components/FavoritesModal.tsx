@@ -3,7 +3,6 @@ import {
   X,
   Star,
   Trash2,
-  Printer,
   Search,
   ExternalLink,
   BookOpen,
@@ -12,6 +11,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { useBookmarks, type BookmarkItem } from '../utils/bookmarkStore';
+import { PrintTemplateButton } from './PrintControls';
 
 interface FavoritesModalProps {
   isOpen: boolean;
@@ -60,8 +60,8 @@ export function FavoritesModal({ isOpen, onClose, onJumpToRule }: FavoritesModal
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-[#131B2E] border border-[#CBD5E1] dark:border-[#222F43] rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden text-[#0F172A] dark:text-[#F8FAFC]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200 print:static print:bg-white print:p-0 print:block">
+      <div className="bg-white dark:bg-[#131B2E] border border-[#CBD5E1] dark:border-[#222F43] rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden text-[#0F172A] dark:text-[#F8FAFC] print:max-w-none print:max-h-none print:overflow-visible print:border-0 print:shadow-none print:rounded-none">
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#E2E4E9] dark:border-[#1F2C42] flex items-center justify-between gap-3 bg-[#FAFAF8] dark:bg-[#0E1626]">
           <div className="flex items-center gap-2.5">
@@ -85,14 +85,10 @@ export function FavoritesModal({ isOpen, onClose, onJumpToRule }: FavoritesModal
 
           <div className="flex items-center gap-2">
             {bookmarks.length > 0 ? (
-              <button
-                type="button"
-                onClick={() => window.print()}
-                title="প্রিন্ট বা PDF সেভ করুন"
-                className="no-print p-2 rounded-lg border border-[#D8DCE3] dark:border-[#334155] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] text-[#475569] dark:text-[#CBD5E1] cursor-pointer transition-colors"
-              >
-                <Printer className="w-4 h-4" />
-              </button>
+              <PrintTemplateButton
+                variant="icon"
+                title="টেম্পলেট বেছে নিয়ে প্রিয় নিয়মের তালিকা প্রিন্ট বা PDF সেভ করুন"
+              />
             ) : null}
             <button
               type="button"
@@ -106,7 +102,7 @@ export function FavoritesModal({ isOpen, onClose, onJumpToRule }: FavoritesModal
         </div>
 
         {/* Toolbar: Search & Filters */}
-        <div className="p-4 border-b border-[#EEF0F3] dark:border-[#1F2C42] bg-white dark:bg-[#131B2E] space-y-3">
+        <div className="no-print p-4 border-b border-[#EEF0F3] dark:border-[#1F2C42] bg-white dark:bg-[#131B2E] space-y-3">
           <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
             {/* Search */}
             <div className="relative flex-1">
@@ -246,7 +242,7 @@ export function FavoritesModal({ isOpen, onClose, onJumpToRule }: FavoritesModal
         </div>
 
         {/* Bookmarks List */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-[#F6F6F2] dark:bg-[#0B0F19]">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-[#F6F6F2] dark:bg-[#0B0F19] print:overflow-visible print:bg-white print:p-2">
           {filteredBookmarks.length === 0 ? (
             <div className="py-14 px-4 text-center max-w-md mx-auto space-y-3">
               <div className="w-14 h-14 mx-auto rounded-full bg-[#FEF3C7] dark:bg-[#78350F]/30 text-[#D97706] dark:text-[#FBBF24] flex items-center justify-center">
@@ -267,7 +263,7 @@ export function FavoritesModal({ isOpen, onClose, onJumpToRule }: FavoritesModal
             filteredBookmarks.map((item) => (
               <article
                 key={item.id}
-                className="bg-white dark:bg-[#131B2E] border border-[#DFE2E7] dark:border-[#1F2C42] rounded-xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-shadow space-y-2.5 relative group"
+                className="print-card bg-white dark:bg-[#131B2E] border border-[#DFE2E7] dark:border-[#1F2C42] rounded-xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-shadow space-y-2.5 relative group"
               >
                 {/* Card Top: Badges & Remove */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEF0F3] dark:border-[#1F2C42] pb-2">
@@ -355,7 +351,7 @@ export function FavoritesModal({ isOpen, onClose, onJumpToRule }: FavoritesModal
                     ) : null}
 
                     {item.explanationBn ? (
-                      <div className="p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-[#0E1626] border border-[#E2E4E9] dark:border-[#1F2C42] text-[14.5px] text-[#334155] dark:text-[#CBD5E1] leading-[1.7]">
+                      <div className="print-explanation p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-[#0E1626] border border-[#E2E4E9] dark:border-[#1F2C42] text-[14.5px] text-[#334155] dark:text-[#CBD5E1] leading-[1.7]">
                         <strong className="text-[#0F766E] dark:text-[#2DD4BF] mr-1.5">
                           ব্যাখ্যা:
                         </strong>
@@ -370,7 +366,7 @@ export function FavoritesModal({ isOpen, onClose, onJumpToRule }: FavoritesModal
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-[#E2E4E9] dark:border-[#1F2C42] bg-[#FAFAF8] dark:bg-[#0E1626] flex items-center justify-between text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+        <div className="no-print px-5 py-3 border-t border-[#E2E4E9] dark:border-[#1F2C42] bg-[#FAFAF8] dark:bg-[#0E1626] flex items-center justify-between text-[13px] text-[#64748B] dark:text-[#94A3B8]">
           <span>
             প্রদর্শিত: {filteredBookmarks.length}টি {typeFilter === 'rules' ? 'নিয়ম' : typeFilter === 'sentences' ? 'উদাহরণ' : 'আইটেম'}
           </span>

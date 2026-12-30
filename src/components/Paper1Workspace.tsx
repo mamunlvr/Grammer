@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
-  Printer,
   BookOpen,
   Sparkles,
   Loader2,
@@ -25,6 +24,7 @@ import {
 } from '../data/paper1Types';
 import { PAPER1_MATCHING_ALL, PAPER1_PASSAGES } from '../data/paper1PassagesB';
 import { ScrollEdgeButton } from './ScrollEdgeButton';
+import { PrintTemplateButton, SettingsButton } from './PrintControls';
 
 interface Paper1WorkspaceProps {
   onBackHome: () => void;
@@ -650,15 +650,10 @@ export function Paper1Workspace({ onBackHome }: Paper1WorkspaceProps) {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => window.print()}
-            title="প্রিন্ট বা PDF সেভ করুন"
-            aria-label="প্রিন্ট বা PDF সেভ করুন"
-            className="p-1.5 rounded-md border border-[#D8DCE3] bg-white text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
-          >
-            <Printer className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <SettingsButton />
+            <PrintTemplateButton variant="icon" title="টেম্পলেট বেছে নিয়ে প্রিন্ট বা PDF সেভ করুন" />
+          </div>
         </div>
 
         {/* Horizontal Scrollable 16-Unit Strip (Matching Contents Screenshot) */}

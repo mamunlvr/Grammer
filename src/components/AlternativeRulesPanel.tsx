@@ -4,7 +4,6 @@ import {
   BookOpen,
   ChevronDown,
   ChevronUp,
-  Printer,
   Search,
   Sparkles,
   X,
@@ -18,6 +17,7 @@ import {
   type AlternativeRuleEntry,
 } from '../data/alternativeRulesData';
 import { PracticeGeneratorPanel } from './PracticeGeneratorPanel';
+import { PrintTemplateButton } from './PrintControls';
 
 interface AlternativeRulesPanelProps {
   onJumpToRule: (ruleId: string, targetType?: SentenceTarget) => void;
@@ -354,14 +354,11 @@ export function AlternativeRulesPanel({
               <span className="font-en">Rules ছক ও বই</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13.5px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <Printer className="w-4 h-4" />
-              <span>প্রিন্ট / PDF</span>
-            </button>
+            <PrintTemplateButton
+              variant="solid"
+              label="প্রিন্ট / PDF"
+              title="টেম্পলেট বেছে নিয়ে Alternative Rules প্রিন্ট বা PDF সেভ করুন"
+            />
           </div>
         </div>
 

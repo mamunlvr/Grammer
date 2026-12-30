@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, BookOpen, Printer } from 'lucide-react';
+import { ArrowUpRight, BookOpen } from 'lucide-react';
 import type { GapRuleGroup } from '../data/prepositionData';
 import { RfvRulesSheet } from './RfvRulesSheet';
 import {
@@ -7,12 +7,12 @@ import {
   FREQUENCY_META,
   RuleCopyButton,
   RulesFilterBar,
-  RulesPdfButton,
   classifyDifficulty,
   classifyFrequency,
   type RuleDifficulty,
   type RuleFrequency,
 } from './RuleBookControls';
+import { PrintTemplateButton } from './PrintControls';
 import { highlightText } from '../utils/highlightText';
 
 function buildGapRuleCopyText(group: GapRuleGroup): string {
@@ -191,17 +191,11 @@ export function TopicRulesBook({
               </div>
             ) : null}
 
-            <RulesPdfButton onClick={() => window.print()} />
-
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#1E3A8A] bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1E3A8A] text-[13.5px] font-bold transition-colors cursor-pointer"
-              title="বর্তমান Rules শীটটি প্রিন্ট বা PDF সেভ করুন"
-            >
-              <Printer className="w-4 h-4" />
-              <span>এই Rules প্রিন্ট / PDF</span>
-            </button>
+            <PrintTemplateButton
+              variant="teal"
+              label="A4 PDF / প্রিন্ট"
+              title="টেম্পলেট বেছে নিয়ে বর্তমান Rules শীটটি প্রিন্ট বা PDF সেভ করুন"
+            />
           </div>
         </div>
 

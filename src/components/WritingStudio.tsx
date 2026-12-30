@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
-  Printer,
   Copy,
   Check,
   Search,
@@ -42,6 +41,7 @@ import {
 } from '../data/writingTemplates';
 import { TopicDirectoryModal } from './TopicDirectoryModal';
 import { ScrollEdgeButton } from './ScrollEdgeButton';
+import { PrintTemplateButton, SettingsButton } from './PrintControls';
 
 interface WritingStudioProps {
   onBackHome: () => void;
@@ -1305,15 +1305,9 @@ export function WritingStudio({ onBackHome }: WritingStudioProps) {
               <span>টপিক লিস্ট ({WRITING_TOPIC_COUNTS.total}+)</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => window.print()}
-              title="প্রিন্ট বা PDF সেভ করুন"
-              aria-label="প্রিন্ট বা PDF সেভ করুন"
-              className="p-1.5 rounded-md border border-[#D8DCE3] bg-white text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
-            >
-              <Printer className="w-4 h-4" />
-            </button>
+            <SettingsButton />
+
+            <PrintTemplateButton variant="icon" title="টেম্পলেট বেছে নিয়ে প্রিন্ট বা PDF সেভ করুন" />
           </div>
         </div>
 

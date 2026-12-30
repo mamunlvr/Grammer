@@ -33,6 +33,7 @@ import { WritingStudio } from './components/WritingStudio';
 import { Paper1Workspace } from './components/Paper1Workspace';
 import { ThemeToggle } from './utils/themeContext';
 import { FavoritesModal } from './components/FavoritesModal';
+import { PrintTemplateButton, SettingsButton } from './components/PrintControls';
 import { GrammarQuizModal } from './components/GrammarQuizModal';
 import { useBookmarks } from './utils/bookmarkStore';
 import { WRITING_TOPIC_COUNTS } from './data/writingTopics';
@@ -797,6 +798,7 @@ export default function App() {
               </button>
 
               <ThemeToggle />
+              <SettingsButton showLabel />
             </div>
           </div>
         </header>
@@ -1219,15 +1221,11 @@ export default function App() {
                 <span className="font-en hidden sm:inline">Alternative Rules</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => window.print()}
-                title="প্রিন্ট বা PDF সেভ করুন"
-                aria-label="প্রিন্ট বা PDF সেভ করুন"
-                className="p-1.5 rounded-md border border-[#D8DCE3] bg-white text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
-              >
-                <Printer className="w-4 h-4" />
-              </button>
+              <SettingsButton />
+              <PrintTemplateButton
+                variant="icon"
+                title="টেম্পলেট বেছে নিয়ে প্রিন্ট বা PDF সেভ করুন"
+              />
             </div>
           </div>
 
@@ -1527,14 +1525,10 @@ export default function App() {
             Changing Sentences · মোট {TOTAL_COUNTS.total}টি উদাহরণ · {TOTAL_COUNTS.totalRules}টি
             বিশুদ্ধ নিয়ম
           </span>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 text-[#334155] hover:text-[#0F172A] font-medium cursor-pointer"
-          >
-            <Printer className="w-3.5 h-3.5" />
-            <span>এই অংশটি প্রিন্ট / PDF করুন</span>
-          </button>
+          <PrintTemplateButton
+            variant="text"
+            label="এই অংশটি প্রিন্ট / PDF করুন"
+          />
         </div>
       </footer>
       <BoardStatsModal

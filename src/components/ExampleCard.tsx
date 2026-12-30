@@ -160,7 +160,7 @@ export function ExampleCard({
         </div>
 
         {/* Right: Original Bangla Meanings (SutonnyMJ) */}
-        <div className="lg:col-span-5 p-4 sm:p-5 space-y-3.5 text-[16.5px] bg-[#FCFCFA]">
+        <div className="print-bangla lg:col-span-5 p-4 sm:p-5 space-y-3.5 text-[16.5px] bg-[#FCFCFA]">
           <div className="flex items-start gap-2">
             <span className="shrink-0 font-bn font-bold text-[#64748B] text-[14.5px] pt-[2px] w-[88px]">
               প্রশ্নের অর্থ:
@@ -224,7 +224,7 @@ export function ExampleCard({
 
       {/* Unique Tailored Explanation */}
       {!isHidden ? (
-        <div className={`px-4 sm:px-5 py-3 border-t ${s.explainBorder} ${s.explainBg}`}>
+        <div className={`print-explanation px-4 sm:px-5 py-3 border-t ${s.explainBorder} ${s.explainBg}`}>
           <p className="text-[16px] leading-[1.78] text-[#1E293B]">
             <span className={`font-bold ${s.accentText}`}>ব্যাখ্যা: </span>
             {highlightText(example.explanationBn, searchQuery)}

@@ -31,6 +31,7 @@ import { ThemeToggle } from '../utils/themeContext';
 import { BookmarkButton } from './BookmarkButton';
 import { useBookmarks } from '../utils/bookmarkStore';
 import { highlightText } from '../utils/highlightText';
+import { PrintTemplateButton, SettingsButton } from './PrintControls';
 
 export type TopicThemeKey =
   | 'ocean'
@@ -734,7 +735,7 @@ export function GapTopicWorkspace({
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-4 sm:p-5 space-y-3.5 text-[16.5px] bg-[#FCFCFA]">
+          <div className="print-bangla lg:col-span-5 p-4 sm:p-5 space-y-3.5 text-[16.5px] bg-[#FCFCFA]">
             <div className="flex items-start gap-2">
               <span className="shrink-0 font-bn font-bold text-[#64748B] text-[14.5px] pt-[2px] w-[88px]">
                 প্রশ্নের অর্থ:
@@ -767,7 +768,7 @@ export function GapTopicWorkspace({
 
         {/* Unique Tailored Explanation */}
         {!isHidden ? (
-          <div className={`px-4 sm:px-5 py-3 border-t ${t.accentSoftBorder} ${t.accentSoftBg} space-y-1.5`}>
+          <div className={`print-explanation px-4 sm:px-5 py-3 border-t ${t.accentSoftBorder} ${t.accentSoftBg} space-y-1.5`}>
             {showWordBox ? (() => {
               const wm = getRfvAnswerMeaningBn(ex.answer);
               if (!wm.meaningBn) return null;
@@ -1165,15 +1166,11 @@ export function GapTopicWorkspace({
               <span className="font-en">Rules</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => window.print()}
-              title="প্রিন্ট বা PDF সেভ করুন"
-              aria-label="প্রিন্ট বা PDF সেভ করুন"
-              className="p-1.5 rounded-md border border-[#D8DCE3] bg-white text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer"
-            >
-              <Printer className="w-4 h-4" />
-            </button>
+            <SettingsButton />
+            <PrintTemplateButton
+              variant="icon"
+              title="টেম্পলেট বেছে নিয়ে প্রিন্ট বা PDF সেভ করুন"
+            />
           </div>
         </div>
 
@@ -1689,14 +1686,10 @@ export function GapTopicWorkspace({
             {questionNoLabel} · {title} · মোট {counts.total}টি {counts.passages > 0 ? 'শূন্যস্থান' : 'বাক্য'} · {counts.rules}টি নিয়ম
             {counts.passages > 0 ? ` · ${counts.passages}টি প্যাসেজ` : ''}
           </span>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 text-[#334155] hover:text-[#0F172A] font-medium cursor-pointer"
-          >
-            <Printer className="w-3.5 h-3.5" />
-            <span>এই অংশটি প্রিন্ট / PDF করুন</span>
-          </button>
+          <PrintTemplateButton
+            variant="text"
+            label="এই অংশটি প্রিন্ট / PDF করুন"
+          />
         </div>
       </footer>
       <BoardStatsModal
