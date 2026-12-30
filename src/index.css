@@ -1,0 +1,429 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Times New Roman", Times, "SutonnyMJ", "SutonnyOMJ", "SolaimanLipi", "Kalpurush", "Noto Serif Bengali", Georgia, serif;
+  --font-serif: "Times New Roman", Times, "SutonnyMJ", "SutonnyOMJ", "SolaimanLipi", "Kalpurush", "Noto Serif Bengali", Georgia, serif;
+  --font-mono: "Times New Roman", Times, "SutonnyMJ", "SutonnyOMJ", "SolaimanLipi", "Kalpurush", "Noto Serif Bengali", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Times New Roman", Times, "SutonnyMJ", "SutonnyOMJ", "SolaimanLipi", "Kalpurush", "Noto Serif Bengali", Georgia, serif;
+    font-size: 16.5px;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #F6F6F2;
+    color: #141923;
+    font-family: "Times New Roman", Times, "SutonnyMJ", "SutonnyOMJ", "SolaimanLipi", "Kalpurush", "Noto Serif Bengali", Georgia, serif;
+    line-height: 1.65;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #0B0F17;
+    color: #F1F5F9;
+  }
+
+  button, input, table, th, td, code, pre {
+    font-family: "Times New Roman", Times, "SutonnyMJ", "SutonnyOMJ", "SolaimanLipi", "Kalpurush", "Noto Serif Bengali", Georgia, serif;
+  }
+}
+
+/* Universal Dark Mode Theme Overrides */
+html.dark .bg-white {
+  background-color: #151D2A !important;
+}
+
+html.dark .bg-\[\#F6F6F2\] {
+  background-color: #0B0F17 !important;
+}
+
+html.dark .bg-\[\#FAFAF8\] {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-\[\#FCFCFA\] {
+  background-color: #131B28 !important;
+}
+
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #151E2D !important;
+}
+
+html.dark .bg-\[\#F8F8F6\] {
+  background-color: #101725 !important;
+}
+
+html.dark .bg-\[\#F1F5F9\] {
+  background-color: #1E293B !important;
+}
+
+/* Border overrides */
+html.dark .border-\[\#E2E4E9\],
+html.dark .border-\[\#DFE2E7\],
+html.dark .border-\[\#EAEDF1\],
+html.dark .border-\[\#EEF0F3\],
+html.dark .border-\[\#DDE1E7\],
+html.dark .border-\[\#D8DCE3\],
+html.dark .border-\[\#CBD5E1\] {
+  border-color: #253347 !important;
+}
+
+/* Text overrides */
+html.dark .text-\[\#141923\],
+html.dark .text-\[\#0F172A\] {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-\[\#1E293B\],
+html.dark .text-\[\#334155\] {
+  color: #CBD5E1 !important;
+}
+
+html.dark .text-\[\#475569\],
+html.dark .text-\[\#64748B\] {
+  color: #94A3B8 !important;
+}
+
+/* Soft accent panels in dark mode */
+html.dark .bg-\[\#F0FDFA\]\/75,
+html.dark .bg-\[\#F0FDFA\]\/80,
+html.dark .bg-\[\#F0FDFA\]\/60,
+html.dark .bg-\[\#F0FDFA\] {
+  background-color: rgba(15, 118, 110, 0.18) !important;
+}
+
+html.dark .bg-\[\#EFF6FF\]\/80,
+html.dark .bg-\[\#EFF6FF\]\/65,
+html.dark .bg-\[\#EFF6FF\] {
+  background-color: rgba(30, 58, 138, 0.22) !important;
+}
+
+html.dark .bg-\[\#FFF7ED\]\/85,
+html.dark .bg-\[\#FFF7ED\]\/70,
+html.dark .bg-\[\#FFF7ED\] {
+  background-color: rgba(154, 52, 18, 0.2) !important;
+}
+
+html.dark .bg-\[\#F5F3FF\]\/80,
+html.dark .bg-\[\#F5F3FF\]\/65,
+html.dark .bg-\[\#F5F3FF\] {
+  background-color: rgba(91, 33, 182, 0.2) !important;
+}
+
+html.dark .bg-\[\#FDF2F8\]\/80,
+html.dark .bg-\[\#FDF2F8\]\/65,
+html.dark .bg-\[\#FDF2F8\] {
+  background-color: rgba(157, 23, 77, 0.2) !important;
+}
+
+html.dark .bg-\[\#ECFEFF\]\/80,
+html.dark .bg-\[\#ECFEFF\]\/65,
+html.dark .bg-\[\#ECFEFF\] {
+  background-color: rgba(14, 116, 144, 0.2) !important;
+}
+
+html.dark .bg-\[\#FEF2F2\]\/80,
+html.dark .bg-\[\#FEF2F2\]\/65,
+html.dark .bg-\[\#FEF2F2\] {
+  background-color: rgba(185, 28, 28, 0.2) !important;
+}
+
+html.dark .bg-\[\#F0FDF4\]\/80,
+html.dark .bg-\[\#F0FDF4\]\/65,
+html.dark .bg-\[\#F0FDF4\] {
+  background-color: rgba(21, 128, 61, 0.2) !important;
+}
+
+html.dark .bg-\[\#FFFBEB\]\/85,
+html.dark .bg-\[\#FFFBEB\]\/70,
+html.dark .bg-\[\#FFFBEB\] {
+  background-color: rgba(146, 64, 14, 0.2) !important;
+}
+
+html.dark .bg-\[\#FEFCE8\]\/75,
+html.dark .bg-\[\#FEFCE8\]\/80 {
+  background-color: rgba(161, 98, 7, 0.2) !important;
+}
+
+.font-en {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.font-bn {
+  font-family: "SutonnyMJ", "SutonnyOMJ", "SolaimanLipi", "Kalpurush", "Noto Serif Bengali", serif;
+}
+
+/* Custom hairline scrollbars for sidebar */
+.rule-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.rule-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rule-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(20, 25, 35, 0.14);
+  border-radius: 9999px;
+}
+.rule-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(20, 25, 35, 0.28);
+}
+
+/* Smooth transition & active highlight for sidebar rule items */
+.rule-scroll li {
+  border-radius: 0.5rem;
+  transition: background-color 220ms ease, box-shadow 220ms ease, transform 180ms ease;
+}
+
+.rule-scroll li.rule-nav-active {
+  background-color: rgba(30, 58, 138, 0.08);
+  box-shadow: inset 3px 0 0 #1E3A8A;
+}
+
+html.dark .rule-scroll li.rule-nav-active {
+  background-color: rgba(96, 165, 250, 0.16);
+  box-shadow: inset 3px 0 0 #60A5FA;
+}
+
+.rule-scroll li button {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.rule-scroll li.rule-nav-active button {
+  color: #0F172A;
+  font-weight: 600;
+}
+
+html.dark .rule-scroll li.rule-nav-active button {
+  color: #F8FAFC;
+}
+
+@keyframes ruleTargetFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.45);
+    border-color: #1E3A8A;
+  }
+  40% {
+    box-shadow: 0 0 0 5px rgba(30, 58, 138, 0.16);
+    border-color: #1E3A8A;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 58, 138, 0);
+  }
+}
+
+.rule-target-flash {
+  animation: ruleTargetFlash 1.5s ease-out;
+}
+
+/* Search highlight readability in dark mode */
+html.dark mark.search-hl {
+  background-color: rgba(202, 138, 4, 0.55) !important;
+  color: #FEF9C3 !important;
+}
+
+/* Print stylesheet for clean A4 PDF export (always light background even from dark mode) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  html.dark,
+  body,
+  html.dark body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html.dark .bg-white,
+  html.dark .bg-\[\#F6F6F2\],
+  html.dark .bg-\[\#FAFAF8\],
+  html.dark .bg-\[\#FCFCFA\],
+  html.dark .bg-\[\#F8FAFC\],
+  html.dark .bg-\[\#F8F8F6\],
+  html.dark .bg-\[\#F1F5F9\] {
+    background-color: #FFFFFF !important;
+  }
+
+  html.dark .text-\[\#141923\],
+  html.dark .text-\[\#0F172A\],
+  html.dark .text-\[\#1E293B\],
+  html.dark .text-\[\#334155\],
+  html.dark .text-\[\#475569\],
+  html.dark .text-\[\#64748B\] {
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+  }
+
+  .print-group-header {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-layout-full {
+    display: block !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* RFV 13-Rules Sheet — 1-Page Compact A4 */
+  .rfv-print-1p .rfv-sheet-header {
+    padding-bottom: 4px !important;
+    margin-bottom: 5px !important;
+  }
+  .rfv-print-1p .rfv-h1 {
+    font-size: 13.5pt !important;
+  }
+  .rfv-print-1p .rfv-sub,
+  .rfv-print-1p .rfv-badge {
+    font-size: 7.5pt !important;
+    padding: 1px 6px !important;
+  }
+  .rfv-print-1p .rfv-checklist {
+    font-size: 7.2pt !important;
+    padding: 3px 6px !important;
+    margin-bottom: 5px !important;
+    gap: 2px 10px !important;
+  }
+  .rfv-print-1p .rfv-sheet-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  .rfv-print-1p .rfv-rule-card {
+    padding: 5px 7px !important;
+    gap: 2px !important;
+  }
+  .rfv-print-1p .rfv-code,
+  .rfv-print-1p .rfv-title {
+    font-size: 8.2pt !important;
+  }
+  .rfv-print-1p .rfv-formula,
+  .rfv-print-1p .rfv-text,
+  .rfv-print-1p .rfv-trap {
+    font-size: 7.1pt !important;
+    line-height: 1.28 !important;
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+  }
+
+  /* RFV 13-Rules Sheet — 2-Page Clear A4 */
+  .rfv-print-2p .rfv-sheet-header {
+    padding-bottom: 6px !important;
+    margin-bottom: 8px !important;
+  }
+  .rfv-print-2p .rfv-h1 {
+    font-size: 15.5pt !important;
+  }
+  .rfv-print-2p .rfv-sub,
+  .rfv-print-2p .rfv-badge {
+    font-size: 8.5pt !important;
+  }
+  .rfv-print-2p .rfv-checklist {
+    font-size: 8.5pt !important;
+    padding: 5px 8px !important;
+    margin-bottom: 8px !important;
+  }
+  .rfv-print-2p .rfv-sheet-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .rfv-print-2p .rfv-rule-card {
+    padding: 8px 10px !important;
+    gap: 4px !important;
+  }
+  .rfv-print-2p .rfv-code,
+  .rfv-print-2p .rfv-title {
+    font-size: 9.5pt !important;
+  }
+  .rfv-print-2p .rfv-formula,
+  .rfv-print-2p .rfv-text,
+  .rfv-print-2p .rfv-trap {
+    font-size: 8.2pt !important;
+    line-height: 1.38 !important;
+  }
+
+  /* Changing Sentences Rules Book — Framed A4 Print */
+  .rules-book-print {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1.25pt solid #000000 !important;
+    padding: 8mm 10mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  .rules-book-banner {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    padding: 6px 12px !important;
+    margin-bottom: 10px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .rules-book-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: #D1D5DB !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+  .rules-mk-solid {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .rules-ex-grid {
+    background: #F3F4F6 !important;
+    border: 1px solid #D1D5DB !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  mark.search-hl {
+    background-color: #FEF08A !important;
+    color: #000000 !important;
+  }
+}
+
+/* Dark mode support for Rules book example boxes */
+html.dark .rules-ex-grid {
+  background-color: #111827 !important;
+  border-color: #253347 !important;
+}
+html.dark .rules-mk-solid {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+html.dark .rules-book-banner {
+  background-color: #1E293B !important;
+  border: 1px solid #334155 !important;
+}

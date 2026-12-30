@@ -1,0 +1,6 @@
+{
+  "name": "Simple · Complex · Compound — নিয়মভিত্তিক বিশ্লেষণ",
+  "description": "SSC Changing Sentences থেকে ১৭১টি Simple, Complex ও Compound বাক্যকে মূল PDF-এর নির্দিষ্ট নিয়ম অনুযায়ী ৬৬টি বিশুদ্ধ নিয়মে ভাগ করে প্রতিটি বাক্যের আলাদা বাংলা ব্যাখ্যাসহ সাজানো শিক্ষা নির্দেশিকা।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
