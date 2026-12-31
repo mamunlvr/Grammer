@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -168,3 +168,31 @@ jobs:
           path: apk-output/SSC-English-Grammar-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APK_FILE="apk-output/SSC-English-Grammar-debug.apk"
+          TAG="latest"
+          NOTES="Automated Android Debug APK build from run #${{ github.run_number }} (${{ github.sha }}). Tap the .apk file below to download and install."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_FILE" --clobber
+            gh release edit "$TAG" --title "SSC English Grammar APK (Latest)" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" "$APK_FILE" \
+              --target "${{ github.sha }}" \
+              --title "SSC English Grammar APK (Latest)" \
+              --notes "$NOTES" \
+              --latest
+          fi
+
+          DIRECT_URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/SSC-English-Grammar-debug.apk"
+          RELEASE_PAGE="https://github.com/${{ github.repository }}/releases/tag/${TAG}"
+          {
+            echo "## Android APK Ready!"
+            echo ""
+            echo "- **Direct APK Download (1-tap, no unzip needed):** [Download SSC-English-Grammar-debug.apk](${DIRECT_URL})"
+            echo "- **Releases Page:** [Open Latest Release](${RELEASE_PAGE})"
+          } >> "$GITHUB_STEP_SUMMARY"
