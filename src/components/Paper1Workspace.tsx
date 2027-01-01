@@ -25,6 +25,7 @@ import {
 import { PAPER1_MATCHING_ALL, PAPER1_PASSAGES } from '../data/paper1PassagesB';
 import { ScrollEdgeButton } from './ScrollEdgeButton';
 import { PrintTemplateButton, SettingsButton } from './PrintControls';
+import { getApiUrl, isNativeOfflineApi, NATIVE_API_MISSING_MESSAGE } from '../utils/apiUrl';
 
 interface Paper1WorkspaceProps {
   onBackHome: () => void;
@@ -214,6 +215,11 @@ export function Paper1Workspace({ onBackHome }: Paper1WorkspaceProps) {
 
   const handleGenerateMcqs = async () => {
     if (!activePassage) return;
+    if (isNativeOfflineApi()) {
+      setMcqGenError(NATIVE_API_MISSING_MESSAGE);
+      setActiveSection('mcq');
+      return;
+    }
     abortMcqRef.current?.abort();
     const controller = new AbortController();
     abortMcqRef.current = controller;
@@ -228,7 +234,7 @@ export function Paper1Workspace({ onBackHome }: Paper1WorkspaceProps) {
     setActiveSection('mcq');
 
     try {
-      const res = await fetch('/api/generate-paper1-questions', {
+      const res = await fetch(getApiUrl('/api/generate-paper1-questions'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -290,6 +296,11 @@ export function Paper1Workspace({ onBackHome }: Paper1WorkspaceProps) {
 
   const handleGenerateQ2 = async () => {
     if (!activePassage) return;
+    if (isNativeOfflineApi()) {
+      setQ2GenError(NATIVE_API_MISSING_MESSAGE);
+      setActiveSection('q2');
+      return;
+    }
     abortQ2Ref.current?.abort();
     const controller = new AbortController();
     abortQ2Ref.current = controller;
@@ -304,7 +315,7 @@ export function Paper1Workspace({ onBackHome }: Paper1WorkspaceProps) {
     setActiveSection('q2');
 
     try {
-      const res = await fetch('/api/generate-paper1-questions', {
+      const res = await fetch(getApiUrl('/api/generate-paper1-questions'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

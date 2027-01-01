@@ -133,7 +133,14 @@ jobs:
         run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build web app (dist/)
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || secrets.VITE_API_BASE_URL }}
         run: |
+          if [ -n "${VITE_API_BASE_URL:-}" ]; then
+            echo "AI backend URL configured for APK build."
+          else
+            echo "::warning::VITE_API_BASE_URL is not set. Static grammar & print will work offline, but live AI features need a hosted backend URL in GitHub Variables/Secrets."
+          fi
           npm run build
           test -f dist/index.html
           ls -lh dist/

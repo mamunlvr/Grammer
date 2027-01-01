@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff, Loader2, RefreshCw, Sparkles, X } from 'lucide-react';
+import { getApiUrl, isNativeOfflineApi, NATIVE_API_MISSING_MESSAGE } from '../utils/apiUrl';
 
 export interface GeneratedPractice {
   questionEn: string;
@@ -52,10 +53,16 @@ export function PracticeGeneratorPanel({
     setLoading(true);
     setError('');
     setShowAnswer(defaultShowAnswer);
+    if (isNativeOfflineApi()) {
+      setError(NATIVE_API_MISSING_MESSAGE);
+      setPractice(null);
+      setLoading(false);
+      return;
+    }
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 30000);
     try {
-      const res = await fetch('/api/generate-practice', {
+      const res = await fetch(getApiUrl('/api/generate-practice'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...context, variationMode }),

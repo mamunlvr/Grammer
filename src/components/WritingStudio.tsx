@@ -42,6 +42,7 @@ import {
 import { TopicDirectoryModal } from './TopicDirectoryModal';
 import { ScrollEdgeButton } from './ScrollEdgeButton';
 import { PrintTemplateButton, SettingsButton } from './PrintControls';
+import { getApiUrl, isNativeOfflineApi, NATIVE_API_MISSING_MESSAGE } from '../utils/apiUrl';
 
 interface WritingStudioProps {
   onBackHome: () => void;
@@ -373,6 +374,12 @@ export function WritingStudio({ onBackHome }: WritingStudioProps) {
       const trimmed = rawTopic.trim();
       if (trimmed.length < 2) return;
 
+      if (isNativeOfflineApi()) {
+        setAiStatus('error');
+        setAiError(NATIVE_API_MISSING_MESSAGE);
+        return;
+      }
+
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
@@ -381,7 +388,7 @@ export function WritingStudio({ onBackHome }: WritingStudioProps) {
       setAiError('');
 
       try {
-        const res = await fetch('/api/evaluate-writing-topic', {
+        const res = await fetch(getApiUrl('/api/evaluate-writing-topic'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
