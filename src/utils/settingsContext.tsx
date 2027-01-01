@@ -80,6 +80,55 @@ const MARGIN_MM: Record<PrintMargins, string> = {
 
 const STORAGE_KEY = 'ssc_app_settings_v1';
 
+interface AndroidPrintBridge {
+  isAvailable?: () => boolean;
+  printPage?: (jobName: string, pageSize: string, isColor: boolean) => void;
+  printHtml?: (html: string, jobName: string, pageSize: string, isColor: boolean) => void;
+}
+
+function getAndroidPrintBridge(): AndroidPrintBridge | null {
+  if (typeof window === 'undefined') return null;
+  const candidate = (window as Window & { AndroidPrint?: AndroidPrintBridge }).AndroidPrint;
+  if (!candidate || typeof candidate.printPage !== 'function') return null;
+  return candidate;
+}
+
+export function hasNativeAndroidPrint(): boolean {
+  return getAndroidPrintBridge() !== null;
+}
+
+export function printCurrentPageWithSettings(effective: AppSettings, jobName?: string) {
+  const bridge = getAndroidPrintBridge();
+  const safeName = jobName || (typeof document !== 'undefined' && document.title) || 'SSC English Grammar';
+  const isColor = effective.printTemplate === 'premium_color';
+  if (bridge?.printPage) {
+    bridge.printPage(safeName, effective.printPageSize, isColor);
+    return;
+  }
+  window.print();
+}
+
+export function printHtmlDocumentWithSettings(
+  html: string,
+  effective: AppSettings,
+  jobName?: string,
+  fallbackWin?: Window | null,
+) {
+  const bridge = getAndroidPrintBridge();
+  const safeName = jobName || 'Rules of Changing Structural Sentences';
+  const isColor = effective.printTemplate === 'premium_color';
+  if (bridge?.printHtml) {
+    bridge.printHtml(html, safeName, effective.printPageSize, isColor);
+    return;
+  }
+  if (fallbackWin) {
+    fallbackWin.focus();
+    fallbackWin.print();
+  } else {
+    window.print();
+  }
+}
+
 interface SettingsContextValue {
   settings: AppSettings;
   updateSettings: (partial: Partial<AppSettings>) => void;
@@ -87,7 +136,11 @@ interface SettingsContextValue {
   isSettingsOpen: boolean;
   openSettings: () => void;
   closeSettings: () => void;
-  triggerPrint: (overrideTemplate?: PrintTemplateId, customPrintFn?: () => void) => void;
+  triggerPrint: (
+    overrideTemplate?: PrintTemplateId,
+    customPrintFn?: (effective: AppSettings) => void,
+    jobName?: string,
+  ) => void;
 }
 
 const SettingsContext = createContext<SettingsContextValue>({
@@ -186,7 +239,7 @@ export function applyTemplateToIframe(win: Window | null | undefined, settings: 
             tbody tr:nth-child(even) { background: #F0F0F0 !important; }
           `;
 
-    styleEl.textContent = `@media print { @page { size: ${pageSize}; margin: 0; } .body { font-size: ${fontScale} !important; } ${bannerCss} ${colorCss} }`;
+    styleEl.textContent = `@media print { @page { size: ${pageSize}; margin: 0; } * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .body { font-size: ${fontScale} !important; } ${bannerCss} ${colorCss} }`;
   } catch {
     // ignore cross-origin restrictions if any
   }
@@ -227,7 +280,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const closeSettings = useCallback(() => setIsSettingsOpen(false), []);
 
   const triggerPrint = useCallback(
-    (overrideTemplate?: PrintTemplateId, customPrintFn?: () => void) => {
+    (
+      overrideTemplate?: PrintTemplateId,
+      customPrintFn?: (effective: AppSettings) => void,
+      jobName?: string,
+    ) => {
       const effective: AppSettings = overrideTemplate
         ? { ...settings, printTemplate: overrideTemplate }
         : settings;
@@ -237,11 +294,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       applySettingsToDom(effective);
       window.setTimeout(() => {
         if (customPrintFn) {
-          customPrintFn();
+          customPrintFn(effective);
         } else {
-          window.print();
+          printCurrentPageWithSettings(effective, jobName);
         }
-      }, 60);
+      }, 120);
     },
     [settings],
   );

@@ -3,6 +3,7 @@ import { Check, ChevronDown, Palette, Printer, Settings } from 'lucide-react';
 import {
   PRINT_TEMPLATE_OPTIONS,
   useSettings,
+  type AppSettings,
   type PrintTemplateId,
 } from '../utils/settingsContext';
 
@@ -31,8 +32,8 @@ export function SettingsButton({
 }
 
 interface PrintTemplateButtonProps {
-  /** Custom print callback (e.g., printing the 15-page HTML iframe). Defaults to window.print(). */
-  onPrint?: () => void;
+  /** Custom print callback (e.g., printing the 15-page HTML iframe). Defaults to native/browser print. */
+  onPrint?: (effective: AppSettings) => void;
   label?: string;
   compact?: boolean;
   variant?: 'icon' | 'outline' | 'solid' | 'teal' | 'text';
@@ -81,7 +82,7 @@ export function PrintTemplateButton({
 
   const handleChooseAndPrint = (tpl: PrintTemplateId) => {
     setOpen(false);
-    triggerPrint(tpl, onPrint);
+    triggerPrint(tpl, onPrint, label && label !== 'প্রিন্ট / PDF' ? label : undefined);
   };
 
   const baseStyle =

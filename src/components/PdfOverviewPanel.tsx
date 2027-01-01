@@ -24,7 +24,14 @@ import {
   type RuleFrequency,
 } from './RuleBookControls';
 import { highlightText } from '../utils/highlightText';
-import { applyTemplateToIframe, useSettings } from '../utils/settingsContext';
+import {
+  applyTemplateToIframe,
+  hasNativeAndroidPrint,
+  printCurrentPageWithSettings,
+  printHtmlDocumentWithSettings,
+  useSettings,
+  type AppSettings,
+} from '../utils/settingsContext';
 import { PrintTemplateButton } from './PrintControls';
 
 const RULE_COUNT_BY_ID = new Map<string, number>(
@@ -332,20 +339,32 @@ export function PdfOverviewPanel({
     setSelectedScope(initialCategory);
   }, [initialCategory]);
 
-  const handlePrintExactHtml = () => {
+  const handlePrintExactHtml = (effective: AppSettings = settings) => {
     const win = rawHtmlIframeRef.current?.contentWindow;
     if (win) {
-      applyTemplateToIframe(win, settings);
+      applyTemplateToIframe(win, effective);
+      if (hasNativeAndroidPrint() && win.document?.documentElement) {
+        const html = `<!DOCTYPE html>\n${win.document.documentElement.outerHTML}`;
+        printHtmlDocumentWithSettings(
+          html,
+          effective,
+          'Rules of Changing Structural Sentences (15 Pages)',
+          win,
+        );
+        return;
+      }
       win.focus();
       win.print();
+    } else {
+      printCurrentPageWithSettings(effective, 'Rules of Changing Structural Sentences');
     }
   };
 
-  const handlePrintCurrentView = () => {
+  const handlePrintCurrentView = (effective: AppSettings = settings) => {
     if (selectedScope === 'raw_html') {
-      handlePrintExactHtml();
+      handlePrintExactHtml(effective);
     } else {
-      window.print();
+      printCurrentPageWithSettings(effective, 'Changing Sentences Rules Book');
     }
   };
 
@@ -529,7 +548,7 @@ export function PdfOverviewPanel({
         className={
           selectedScope === 'raw_html'
             ? 'no-print bg-white border border-[#DFE2E7] rounded-xl overflow-hidden shadow-sm'
-            : 'fixed -left-[9999px] top-0 w-[210mm] h-[297mm] opacity-0 pointer-events-none'
+            : 'no-print fixed -left-[9999px] top-0 w-[210mm] h-[297mm] opacity-0 pointer-events-none'
         }
         aria-hidden={selectedScope !== 'raw_html'}
       >
