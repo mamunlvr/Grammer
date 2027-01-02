@@ -182,6 +182,14 @@ export function RuleGroupSection({
                   sampleQuestion: ex.questionText,
                   sampleAnswer: ex.answerText,
                 }}
+                practiceFallbackExamples={group.examples.map((item) => ({
+                  questionEn: item.questionText,
+                  answerEn: item.answerText,
+                  questionBn: item.questionBn,
+                  answerBn: item.answerBn,
+                  explanationBn: item.explanationBn,
+                  ref: item.ref,
+                }))}
               />
             );
           })}

@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff, Loader2, RefreshCw, Sparkles, X } from 'lucide-react';
 import { getApiUrl, isNativeOfflineApi, NATIVE_API_MISSING_MESSAGE } from '../utils/apiUrl';
+import {
+  generateOfflinePractice,
+  type OfflinePracticeCandidate,
+} from '../utils/offlinePracticeEngine';
 
 export interface GeneratedPractice {
   questionEn: string;
@@ -24,6 +28,7 @@ export interface PracticeRequestContext {
 
 interface PracticeGeneratorPanelProps {
   context: PracticeRequestContext;
+  fallbackExamples?: OfflinePracticeCandidate[];
   accentText?: string;
   compactButtonLabel?: string;
   defaultShowAnswer?: boolean;
@@ -34,6 +39,7 @@ interface PracticeGeneratorPanelProps {
 
 export function PracticeGeneratorPanel({
   context,
+  fallbackExamples,
   accentText = 'text-[#1E3A8A]',
   compactButtonLabel,
   defaultShowAnswer = false,
@@ -44,21 +50,50 @@ export function PracticeGeneratorPanel({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [practice, setPractice] = useState<GeneratedPractice | null>(null);
+  const [source, setSource] = useState<'ai' | 'offline'>('ai');
   const [showAnswer, setShowAnswer] = useState(defaultShowAnswer);
   const [open, setOpen] = useState(autoGenerateOnMount);
   const mountedRunRef = useRef(false);
+  const usedOfflineKeysRef = useRef<Set<string>>(new Set());
+  const lastOfflineKeyRef = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    usedOfflineKeysRef.current.clear();
+    lastOfflineKeyRef.current = undefined;
+  }, [context.ruleCode, context.sampleQuestion]);
+
+  const tryOfflineFallback = (variationMode: 'same_rule' | 'alt_angle'): boolean => {
+    const result = generateOfflinePractice(
+      context,
+      fallbackExamples,
+      variationMode,
+      usedOfflineKeysRef.current,
+      lastOfflineKeyRef.current,
+    );
+    if (!result) return false;
+    lastOfflineKeyRef.current = result.questionEn.toLowerCase().replace(/\s+/g, ' ').trim();
+    setSource('offline');
+    setPractice(result);
+    setError('');
+    return true;
+  };
 
   const generate = async (variationMode: 'same_rule' | 'alt_angle') => {
     setOpen(true);
     setLoading(true);
     setError('');
     setShowAnswer(defaultShowAnswer);
+
     if (isNativeOfflineApi()) {
-      setError(NATIVE_API_MISSING_MESSAGE);
-      setPractice(null);
+      const ok = tryOfflineFallback(variationMode);
+      if (!ok) {
+        setError(NATIVE_API_MISSING_MESSAGE);
+        setPractice(null);
+      }
       setLoading(false);
       return;
     }
+
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 30000);
     try {
@@ -76,18 +111,23 @@ export function PracticeGeneratorPanel({
         data = null;
       }
       if (!res.ok || !data?.practice) {
-        setError(data?.error || 'নতুন অনুশীলন তৈরি করা যায়নি। আবার চেষ্টা করুন।');
-        setPractice(null);
+        if (!tryOfflineFallback(variationMode)) {
+          setError(data?.error || 'নতুন অনুশীলন তৈরি করা যায়নি। আবার চেষ্টা করুন।');
+          setPractice(null);
+        }
       } else {
+        setSource('ai');
         setPractice(data.practice);
       }
     } catch (err: unknown) {
-      if (err instanceof DOMException && err.name === 'AbortError') {
-        setError('সময় বেশি লাগায় অনুরোধটি বাতিল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
-      } else {
-        setError('সার্ভারের সাথে সংযোগ পাওয়া যায়নি। একটু পর আবার চেষ্টা করুন।');
+      if (!tryOfflineFallback(variationMode)) {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          setError('সময় বেশি লাগায় অনুরোধটি বাতিল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
+        } else {
+          setError('সার্ভারের সাথে সংযোগ পাওয়া যায়নি। একটু পর আবার চেষ্টা করুন।');
+        }
+        setPractice(null);
       }
-      setPractice(null);
     } finally {
       window.clearTimeout(timer);
       setLoading(false);
@@ -146,9 +186,20 @@ export function PracticeGeneratorPanel({
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-[13.5px] font-bold text-[#0F172A]">
+        <div className="flex flex-wrap items-center gap-1.5 text-[13.5px] font-bold text-[#0F172A]">
           <Sparkles className={`w-4 h-4 ${accentText}`} />
           <span>নতুন অনুশীলন প্রশ্ন ({context.ruleCode})</span>
+          {practice ? (
+            <span
+              className={`text-[11px] font-semibold px-1.5 py-0.5 rounded border ${
+                source === 'ai'
+                  ? 'bg-[#EFF6FF] text-[#1E3A8A] border-[#BFDBFE]'
+                  : 'bg-[#ECFDF5] text-[#065F46] border-[#A7F3D0]'
+              }`}
+            >
+              {source === 'ai' ? 'AI অনুশীলন' : 'অফলাইন অনুশীলন'}
+            </span>
+          ) : null}
         </div>
         <div className="flex items-center gap-1.5">
           <button

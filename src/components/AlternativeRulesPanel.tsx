@@ -262,6 +262,14 @@ function AlternativeRuleCard({
             sampleQuestion: entry.sampleQuestion,
             sampleAnswer: entry.sampleAnswer,
           }}
+          fallbackExamples={collectedExamples.map((item) => ({
+            questionEn: item.questionText,
+            answerEn: item.answerText,
+            questionBn: item.questionBn,
+            answerBn: item.answerBn,
+            explanationBn: item.explanationBn,
+            ref: item.ref,
+          }))}
         />
       ) : null}
     </article>

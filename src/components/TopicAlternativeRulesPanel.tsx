@@ -316,6 +316,15 @@ function TopicAltRuleCard({
             sampleQuestion: sampleEx?.questionText || '',
             sampleAnswer: sampleEx?.answerText || '',
           }}
+          fallbackExamples={group.examples.map((item) => ({
+            questionEn: item.questionText,
+            answerEn: item.answerText,
+            shortAnswer: item.answer,
+            questionBn: item.questionBn,
+            answerBn: item.answerBn,
+            explanationBn: item.explanationBn,
+            ref: item.ref,
+          }))}
         />
       ) : null}
     </article>

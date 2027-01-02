@@ -7,6 +7,7 @@ import {
 } from './PracticeGeneratorPanel';
 import { BookmarkButton } from './BookmarkButton';
 import { highlightText } from '../utils/highlightText';
+import type { OfflinePracticeCandidate } from '../utils/offlinePracticeEngine';
 
 interface ExampleCardProps {
   example: GrammarExample;
@@ -16,6 +17,7 @@ interface ExampleCardProps {
   isHidden: boolean;
   onToggleReveal: (id: string) => void;
   practiceContext?: PracticeRequestContext;
+  practiceFallbackExamples?: OfflinePracticeCandidate[];
   searchQuery?: string;
 }
 
@@ -42,6 +44,7 @@ export function ExampleCard({
   isHidden,
   onToggleReveal,
   practiceContext,
+  practiceFallbackExamples,
   searchQuery,
 }: ExampleCardProps) {
   const s = TYPE_STYLES[targetType];
@@ -233,7 +236,11 @@ export function ExampleCard({
       ) : null}
 
       {practiceContext ? (
-        <PracticeGeneratorPanel context={practiceContext} accentText={s.accentText} />
+        <PracticeGeneratorPanel
+          context={practiceContext}
+          fallbackExamples={practiceFallbackExamples}
+          accentText={s.accentText}
+        />
       ) : null}
     </article>
   );

@@ -803,7 +803,7 @@ export function GapTopicWorkspace({
           </div>
         ) : null}
 
-        {/* AI Practice Generator (Same Rule / Alt Angle) */}
+        {/* Smart Practice Generator (Live AI + Offline Rule Bank) */}
         <PracticeGeneratorPanel
           context={{
             topicTitle: title,
@@ -813,6 +813,15 @@ export function GapTopicWorkspace({
             sampleQuestion: ex.questionText,
             sampleAnswer: ex.answerText,
           }}
+          fallbackExamples={rule?.examples.map((item) => ({
+            questionEn: item.questionText,
+            answerEn: item.answerText,
+            shortAnswer: item.answer,
+            questionBn: item.questionBn,
+            answerBn: item.answerBn,
+            explanationBn: item.explanationBn,
+            ref: item.ref,
+          }))}
           accentText={t.accentText}
         />
       </article>
