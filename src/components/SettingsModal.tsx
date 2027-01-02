@@ -2,7 +2,6 @@ import { Check, Moon, Palette, Printer, RotateCcw, Settings, Sun, Type, X } from
 import {
   PRINT_TEMPLATE_OPTIONS,
   useSettings,
-  type PrintFontSize,
   type PrintMargins,
   type PrintPageSize,
   type ReadingFontScale,
@@ -171,98 +170,140 @@ export function SettingsModal() {
             </div>
           </section>
 
-          {/* 2. Page Layout Controls */}
-          <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#EEF0F3] dark:border-[#253347]">
-            <div className="space-y-2">
-              <label className="block text-[13.5px] font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                কাগজের মাপ (Page Size)
-              </label>
-              <div className="grid grid-cols-2 gap-1.5">
-                {(['A4', 'Letter'] as PrintPageSize[]).map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => updateSettings({ printPageSize: sz })}
-                    className={`py-1.5 rounded-lg border text-[13px] font-en font-semibold cursor-pointer transition-colors ${
-                      settings.printPageSize === sz
-                        ? 'bg-[#1E3A8A] text-white border-[#1E3A8A]'
-                        : 'bg-white dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] border-[#D8DCE3] dark:border-[#253347]'
-                    }`}
-                  >
-                    {sz}
-                  </button>
-                ))}
+          {/* 2. Page Layout & Fine Print Font Size */}
+          <section className="space-y-4 pt-4 border-t border-[#EEF0F3] dark:border-[#253347]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="block text-[13.5px] font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                  কাগজের মাপ (Page Size)
+                </label>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {(['A4', 'Letter'] as PrintPageSize[]).map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => updateSettings({ printPageSize: sz })}
+                      className={`py-1.5 rounded-lg border text-[13px] font-en font-semibold cursor-pointer transition-colors ${
+                        settings.printPageSize === sz
+                          ? 'bg-[#1E3A8A] text-white border-[#1E3A8A]'
+                          : 'bg-white dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] border-[#D8DCE3] dark:border-[#253347]'
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-[13.5px] font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                  পৃষ্ঠার মার্জিন (Margin)
+                </label>
+                <div className="grid grid-cols-3 gap-1">
+                  {(
+                    [
+                      ['compact', 'ছোট'],
+                      ['normal', 'মাঝারি'],
+                      ['spacious', 'বড়'],
+                    ] as Array<[PrintMargins, string]>
+                  ).map(([val, lbl]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => updateSettings({ printMargins: val })}
+                      className={`py-1.5 rounded-lg border text-[12.5px] font-semibold cursor-pointer transition-colors ${
+                        settings.printMargins === val
+                          ? 'bg-[#1E3A8A] text-white border-[#1E3A8A]'
+                          : 'bg-white dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] border-[#D8DCE3] dark:border-[#253347]'
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label className="block text-[13.5px] font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                পৃষ্ঠার মার্জিন (Margin)
-              </label>
-              <div className="grid grid-cols-3 gap-1">
-                {(
-                  [
-                    ['compact', 'ছোট'],
-                    ['normal', 'মাঝারি'],
-                    ['spacious', 'বড়'],
-                  ] as Array<[PrintMargins, string]>
-                ).map(([val, lbl]) => (
-                  <button
-                    key={val}
-                    type="button"
-                    onClick={() => updateSettings({ printMargins: val })}
-                    className={`py-1.5 rounded-lg border text-[12.5px] font-semibold cursor-pointer transition-colors ${
-                      settings.printMargins === val
-                        ? 'bg-[#1E3A8A] text-white border-[#1E3A8A]'
-                        : 'bg-white dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] border-[#D8DCE3] dark:border-[#253347]'
-                    }`}
-                  >
-                    {lbl}
-                  </button>
-                ))}
+            <div className="space-y-2.5 p-3.5 rounded-xl border border-[#E2E4E9] dark:border-[#253347] bg-[#FAFAF8] dark:bg-[#111827]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="text-[13.5px] font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                  প্রিন্ট ফন্ট সাইজ কাস্টমাইজ করুন
+                </label>
+                <span className="font-en text-[13px] font-bold px-2 py-0.5 rounded bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E3A8A] dark:text-blue-300 tabular-nums">
+                  {settings.printFontPt} pt
+                </span>
               </div>
-            </div>
 
-            <div className="space-y-2">
-              <label className="block text-[13.5px] font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                প্রিন্ট ফন্ট সাইজ
-              </label>
-              <div className="grid grid-cols-3 gap-1">
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => updateSettings({ printFontPt: Math.max(7, settings.printFontPt - 0.5) })}
+                  className="w-8 h-8 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#151D2A] text-[#0F172A] dark:text-white font-bold text-[16px] cursor-pointer"
+                  aria-label="ফন্ট ছোট করুন"
+                >
+                  −
+                </button>
+                <input
+                  type="range"
+                  min={7}
+                  max={16}
+                  step={0.5}
+                  value={settings.printFontPt}
+                  onChange={(e) => updateSettings({ printFontPt: Number(e.target.value) })}
+                  className="flex-1 accent-[#1E3A8A] cursor-pointer"
+                />
+                <button
+                  type="button"
+                  onClick={() => updateSettings({ printFontPt: Math.min(16, settings.printFontPt + 0.5) })}
+                  className="w-8 h-8 rounded-lg border border-[#CBD5E1] dark:border-[#334155] bg-white dark:bg-[#151D2A] text-[#0F172A] dark:text-white font-bold text-[16px] cursor-pointer"
+                  aria-label="ফন্ট বড় করুন"
+                >
+                  +
+                </button>
+              </div>
+
+              <div className="grid grid-cols-4 gap-1.5">
                 {(
                   [
-                    ['small', 'ছোট'],
-                    ['medium', 'মাঝারি'],
-                    ['large', 'বড়'],
-                  ] as Array<[PrintFontSize, string]>
-                ).map(([val, lbl]) => (
+                    [8.5, 'ছোট'],
+                    [10.5, 'স্বাভাবিক'],
+                    [12.5, 'বড়'],
+                    [14, 'খুব বড়'],
+                  ] as Array<[number, string]>
+                ).map(([pt, lbl]) => (
                   <button
-                    key={val}
+                    key={pt}
                     type="button"
-                    onClick={() => updateSettings({ printFontSize: val })}
-                    className={`py-1.5 rounded-lg border text-[12.5px] font-semibold cursor-pointer transition-colors ${
-                      settings.printFontSize === val
+                    onClick={() => updateSettings({ printFontPt: pt })}
+                    className={`py-1 rounded-md border text-[12px] font-semibold cursor-pointer transition-colors ${
+                      settings.printFontPt === pt
                         ? 'bg-[#1E3A8A] text-white border-[#1E3A8A]'
-                        : 'bg-white dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] border-[#D8DCE3] dark:border-[#253347]'
+                        : 'bg-white dark:bg-[#151D2A] text-[#334155] dark:text-[#CBD5E1] border-[#D8DCE3] dark:border-[#253347]'
                     }`}
                   >
-                    {lbl}
+                    {lbl} ({pt})
                   </button>
                 ))}
               </div>
             </div>
           </section>
 
-          {/* 3. Print Content Visibility Toggles */}
-          <section className="space-y-2.5 pt-4 border-t border-[#EEF0F3] dark:border-[#253347]">
+          {/* 3. Print Content & Border Visibility Toggles */}
+          <section className="space-y-3 pt-4 border-t border-[#EEF0F3] dark:border-[#253347]">
             <h3 className="text-[14.5px] font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-              ২. প্রিন্টে কী কী থাকবে
+              ২. প্রিন্টে কী কী থাকবে (বর্ডার, বাংলা ও ব্যাখ্যা)
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {(
                 [
+                  [
+                    'printShowBorders',
+                    'কার্ড ও পেজ বর্ডার রাখুন',
+                    'চালু থাকলে বক্স বর্ডার, বন্ধ থাকলে পরিষ্কার মার্জিন ও হালকা দাগ',
+                  ],
                   ['printShowHeaderBanner', 'শিরোনাম ব্যানার রাখুন', 'উপরের মূল শিরোনাম বক্স'],
                   ['printShowBangla', 'বাংলা অর্থ রাখুন', 'প্রশ্ন ও উত্তরের বাংলা অনুবাদ'],
-                  ['printShowExplanations', 'ব্যাখ্যা রাখুন', 'প্রতিটি উদাহরণের ব্যাখ্যা অংশ'],
+                  ['printShowExplanations', 'ব্যাখ্যা রাখুন', 'নিয়মের মূল ব্যাখ্যা, ইঙ্গিত ও সতর্কতা'],
                 ] as const
               ).map(([key, label, sub]) => {
                 const checked = settings[key];
@@ -295,6 +336,81 @@ export function SettingsModal() {
                   </button>
                 );
               })}
+            </div>
+
+            {/* Live Miniature Print Preview */}
+            <div className="space-y-1.5 pt-1">
+              <div className="flex items-center justify-between text-[12px] text-[#64748B] dark:text-[#94A3B8]">
+                <span className="font-semibold">প্রিন্ট প্রিভিউ (যেমন দেখাবে কাগজে)</span>
+                <span className="font-en">
+                  {settings.printPageSize} · {settings.printFontPt}pt ·{' '}
+                  {settings.printShowBorders ? 'Border ON' : 'No Border'}
+                </span>
+              </div>
+              <div
+                className={`rounded-lg bg-white text-[#111111] p-3 transition-all ${
+                  settings.printShowBorders
+                    ? settings.printTemplate === 'premium_color'
+                      ? 'border-2 border-[#1E3A8A]'
+                      : settings.printTemplate === 'premium_bw'
+                        ? 'border-2 border-[#000000]'
+                        : 'border border-[#666666]'
+                    : 'border border-dashed border-[#CBD5E1]'
+                }`}
+              >
+                {settings.printShowHeaderBanner ? (
+                  <div
+                    className={`px-2.5 py-1 mb-2 font-en font-bold text-[11px] ${
+                      settings.printTemplate === 'premium_color'
+                        ? 'bg-gradient-to-r from-[#1E3A8A] to-[#0F766E] text-white rounded'
+                        : settings.printTemplate === 'premium_bw'
+                          ? 'bg-[#111111] text-white'
+                          : 'bg-white text-[#000000] border border-[#000000]'
+                    }`}
+                  >
+                    SSC ENGLISH GRAMMAR — RULES SHEET
+                  </div>
+                ) : null}
+                <div
+                  className={`space-y-1 ${
+                    settings.printShowBorders
+                      ? settings.printTemplate === 'premium_color'
+                        ? 'p-2 rounded border border-[#93C5FD] border-l-4 border-l-[#0F766E]'
+                        : settings.printTemplate === 'premium_bw'
+                          ? 'p-2 border border-[#666666] border-l-4 border-l-[#000000]'
+                          : 'p-2 border border-[#666666]'
+                      : 'py-1.5 border-b border-[#94A3B8]'
+                  }`}
+                  style={{ fontSize: `${Math.max(9.5, Math.min(16, settings.printFontPt))}px` }}
+                >
+                  <div className="font-en font-bold leading-snug">
+                    1. By + V-ing → Sub + can + V1
+                  </div>
+                  {settings.printShowBangla ? (
+                    <div className="text-[#334155] leading-snug">
+                      বাংলা অর্থ: কঠোর পরিশ্রম করে সে সফল হতে পারে।
+                    </div>
+                  ) : null}
+                  {settings.printShowExplanations ? (
+                    <div
+                      className={`px-1.5 py-0.5 leading-snug ${
+                        settings.printTemplate === 'premium_color'
+                          ? 'bg-[#EFF6FF] text-[#1E3A8A]'
+                          : settings.printTemplate === 'premium_bw'
+                            ? 'bg-[#F2F2F2] text-[#111111]'
+                            : 'bg-white text-[#000000]'
+                      }`}
+                    >
+                      ব্যাখ্যা: কাজের মাধ্যমে ফলাফল বোঝাতে By + V-ing বসে।
+                    </div>
+                  ) : null}
+                </div>
+                {!settings.printShowBorders ? (
+                  <div className="pt-1.5 font-en font-bold text-[11px] text-[#334155]">
+                    2. Without + V-ing → Unless + Sub...
+                  </div>
+                ) : null}
+              </div>
             </div>
           </section>
 

@@ -317,7 +317,7 @@ export function RfvRulesSheet({
                 </p>
 
                 {/* Simple explanation */}
-                <p className="text-[#1E293B] leading-snug rfv-text">
+                <p className="print-explanation text-[#1E293B] leading-snug rfv-text">
                   <strong className="text-[#0F172A]">সহজ কথায়: </strong>
                   {rule.howBn}
                 </p>
@@ -332,13 +332,13 @@ export function RfvRulesSheet({
                       <strong className="font-en text-[#064E3B] underline decoration-[#10B981]">
                         {ex.a}
                       </strong>
-                      <span className="text-[#475569]"> ({ex.why})</span>
+                      <span className="print-explanation text-[#475569]"> ({ex.why})</span>
                     </p>
                   ))}
                 </div>
 
                 {/* Trap */}
-                <p className="text-[#7C2D12] bg-[#FFF7ED] border border-[#FED7AA] rounded px-2 py-0.5 leading-snug flex items-start gap-1 rfv-trap">
+                <p className="print-explanation text-[#7C2D12] bg-[#FFF7ED] border border-[#FED7AA] rounded px-2 py-0.5 leading-snug flex items-start gap-1 rfv-trap">
                   <AlertTriangle className="w-3 h-3 shrink-0 mt-[2px]" />
                   <span>
                     <strong>সাবধান: </strong>

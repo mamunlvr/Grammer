@@ -144,7 +144,7 @@ function AlternativeRuleCard({
       </div>
 
       {/* Clear Bengali Guidance */}
-      <p className="text-[14.5px] text-[#334155] leading-[1.65]">{entry.tipBn}</p>
+      <p className="print-explanation text-[14.5px] text-[#334155] leading-[1.65]">{entry.tipBn}</p>
 
       {/* Action Buttons Row */}
       <div className="no-print pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF0F3]">

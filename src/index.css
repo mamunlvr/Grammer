@@ -240,10 +240,14 @@ html.dark mark.search-hl {
   html,
   html.dark,
   body,
-  html.dark body {
+  html.dark body,
+  #root,
+  main {
     background: #FFFFFF !important;
     color: #000000 !important;
-    font-size: 10.5pt !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -275,16 +279,38 @@ html.dark mark.search-hl {
     display: block !important;
   }
 
-  .print-card {
-    break-inside: avoid;
-    page-break-inside: avoid;
-    box-shadow: none !important;
-    border: 1px solid #CBD5E1 !important;
+  /* Continuous pagination — fill every page completely before breaking */
+  section,
+  article,
+  .print-card,
+  .rules-book-card,
+  .rules-book-print,
+  .print-layout-full {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    overflow: visible !important;
   }
 
+  /* Only keep tiny atomic rows and heading attachments intact */
+  h1,
+  h2,
+  h3,
+  h4,
+  thead,
   .print-group-header {
-    break-after: avoid;
-    page-break-after: avoid;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  tr,
+  .print-atomic-row {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    margin-bottom: 6pt !important;
   }
 
   .print-layout-full {
@@ -321,6 +347,8 @@ html.dark mark.search-hl {
   .rfv-print-1p .rfv-rule-card {
     padding: 5px 7px !important;
     gap: 2px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
   .rfv-print-1p .rfv-code,
   .rfv-print-1p .rfv-title {
@@ -372,34 +400,22 @@ html.dark mark.search-hl {
     line-height: 1.38 !important;
   }
 
-  /* Changing Sentences Rules Book — Base Framed Print */
+  /* Changing Sentences / Topic Rules Book — Base */
   .rules-book-print {
     background: #FFFFFF !important;
     color: #000000 !important;
-    padding: 8mm 10mm !important;
+    padding: 4mm 6mm !important;
     box-shadow: none !important;
     border-radius: 0 !important;
   }
   .rules-book-card {
-    break-inside: avoid;
-    page-break-inside: avoid;
     background: #FFFFFF !important;
     box-shadow: none !important;
+    margin-bottom: 5pt !important;
   }
   mark.search-hl {
     background-color: #FEF08A !important;
     color: #000000 !important;
-  }
-
-  /* Dynamic Print Font Sizes */
-  html[data-print-font="small"] body {
-    font-size: 9pt !important;
-  }
-  html[data-print-font="medium"] body {
-    font-size: 10.5pt !important;
-  }
-  html[data-print-font="large"] body {
-    font-size: 12pt !important;
   }
 
   /* Dynamic Print Content Toggles */
@@ -414,61 +430,76 @@ html.dark mark.search-hl {
     display: none !important;
   }
 
-  /* === TEMPLATE 1: PREMIUM BLACK & WHITE (Default) === */
+  /* === TEMPLATE 1: PREMIUM BLACK & WHITE (True Crisp Monochrome) === */
+  html[data-print-template="premium_bw"] body {
+    filter: grayscale(100%) contrast(1.06) !important;
+  }
+  html[data-print-template="premium_bw"] * {
+    color: #111111 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-decoration-color: #111111 !important;
+  }
+  html[data-print-template="premium_bw"] .bg-\[\#EFF6FF\],
+  html[data-print-template="premium_bw"] .bg-\[\#EFF6FF\]\/80,
+  html[data-print-template="premium_bw"] .bg-\[\#EFF6FF\]\/65,
+  html[data-print-template="premium_bw"] .bg-\[\#F0FDFA\],
+  html[data-print-template="premium_bw"] .bg-\[\#F0FDFA\]\/80,
+  html[data-print-template="premium_bw"] .bg-\[\#F0FDFA\]\/75,
+  html[data-print-template="premium_bw"] .bg-\[\#F0FDFA\]\/60,
+  html[data-print-template="premium_bw"] .bg-\[\#FFFBEB\],
+  html[data-print-template="premium_bw"] .bg-\[\#FFFBEB\]\/85,
+  html[data-print-template="premium_bw"] .bg-\[\#FFFBEB\]\/75,
+  html[data-print-template="premium_bw"] .bg-\[\#FFFBEB\]\/70,
+  html[data-print-template="premium_bw"] .bg-\[\#FFF7ED\],
+  html[data-print-template="premium_bw"] .bg-\[\#FFF7ED\]\/85,
+  html[data-print-template="premium_bw"] .bg-\[\#FFF7ED\]\/80,
+  html[data-print-template="premium_bw"] .bg-\[\#FFF7ED\]\/70,
+  html[data-print-template="premium_bw"] .bg-\[\#ECFDF5\],
+  html[data-print-template="premium_bw"] .bg-\[\#ECFDF5\]\/70,
+  html[data-print-template="premium_bw"] .bg-\[\#FEFCE8\]\/85,
+  html[data-print-template="premium_bw"] .bg-\[\#FEFCE8\]\/80,
+  html[data-print-template="premium_bw"] .bg-\[\#FEFCE8\]\/75,
+  html[data-print-template="premium_bw"] .bg-\[\#F5F3FF\],
+  html[data-print-template="premium_bw"] .bg-\[\#FDF2F8\],
+  html[data-print-template="premium_bw"] .bg-\[\#ECFEFF\],
+  html[data-print-template="premium_bw"] .bg-\[\#FEF2F2\],
+  html[data-print-template="premium_bw"] .bg-\[\#F0FDF4\],
+  html[data-print-template="premium_bw"] .rules-ex-grid,
+  html[data-print-template="premium_bw"] .print-explanation,
+  html[data-print-template="premium_bw"] .rfv-badge,
+  html[data-print-template="premium_bw"] .rfv-checklist,
+  html[data-print-template="premium_bw"] .rfv-formula,
+  html[data-print-template="premium_bw"] .rfv-trap {
+    background-color: #F2F2F2 !important;
+    border-color: #555555 !important;
+  }
   html[data-print-template="premium_bw"] .rules-book-print {
     border: 1.5pt solid #000000 !important;
     outline: 0.5pt solid #000000 !important;
     outline-offset: -3pt !important;
   }
-  html[data-print-template="premium_bw"] .rules-book-banner {
-    background: #000000 !important;
-    color: #FFFFFF !important;
-    padding: 7px 14px !important;
-    margin-bottom: 10px !important;
-    letter-spacing: 0.02em !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  html[data-print-template="premium_bw"] .rules-book-card {
-    border: 1pt solid #9CA3AF !important;
-    border-left: 3pt solid #000000 !important;
-  }
-  html[data-print-template="premium_bw"] .rules-mk-solid {
-    background: #000000 !important;
-    color: #FFFFFF !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  html[data-print-template="premium_bw"] .rules-ex-grid {
-    background: #F3F4F6 !important;
-    border: 1pt solid #9CA3AF !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  html[data-print-template="premium_bw"] .print-card {
-    border: 1pt solid #374151 !important;
-    border-left: 3pt solid #000000 !important;
-  }
-  html[data-print-template="premium_bw"] .rfv-badge,
-  html[data-print-template="premium_bw"] .rfv-checklist {
-    background: #F3F4F6 !important;
-    color: #000000 !important;
-    border: 1pt solid #374151 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+  html[data-print-template="premium_bw"] .rules-book-banner,
+  html[data-print-template="premium_bw"] .rules-mk-solid,
   html[data-print-template="premium_bw"] table thead tr {
-    background: #E5E7EB !important;
-    color: #000000 !important;
-    border-bottom: 1.5pt solid #000000 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+    background-color: #111111 !important;
+    color: #FFFFFF !important;
   }
-  html[data-print-template="premium_bw"] .print-card * {
-    color: #111827 !important;
+  html[data-print-template="premium_bw"] .rules-book-banner *,
+  html[data-print-template="premium_bw"] .rules-mk-solid *,
+  html[data-print-template="premium_bw"] table thead tr * {
+    color: #FFFFFF !important;
+  }
+  html[data-print-template="premium_bw"] .rules-book-card,
+  html[data-print-template="premium_bw"] .print-card {
+    border: 1pt solid #666666 !important;
+    border-left: 3pt solid #000000 !important;
   }
 
   /* === TEMPLATE 2: PREMIUM COLORFUL === */
+  html[data-print-template="premium_color"] body {
+    filter: none !important;
+  }
   html[data-print-template="premium_color"] .rules-book-print {
     border: 1.5pt solid #1E3A8A !important;
     border-radius: 6pt !important;
@@ -477,13 +508,14 @@ html.dark mark.search-hl {
     background: linear-gradient(90deg, #1E3A8A 0%, #0F766E 100%) !important;
     color: #FFFFFF !important;
     padding: 8px 16px !important;
-    margin-bottom: 12px !important;
+    margin-bottom: 10px !important;
     border-radius: 5pt !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_color"] .rules-book-banner * {
+    color: #FFFFFF !important;
   }
   html[data-print-template="premium_color"] .rules-book-card {
-    border: 1pt solid #BFDBFE !important;
+    border: 1pt solid #93C5FD !important;
     border-left: 3.5pt solid #1E3A8A !important;
     border-radius: 5pt !important;
     background: #FFFFFF !important;
@@ -492,26 +524,20 @@ html.dark mark.search-hl {
     background: #1E3A8A !important;
     color: #FFFFFF !important;
     border-radius: 3pt !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
   html[data-print-template="premium_color"] .rules-ex-grid {
     background: #F0FDFA !important;
-    border: 1pt solid #99F6E4 !important;
+    border: 1pt solid #5EEAD4 !important;
     border-radius: 4pt !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
   html[data-print-template="premium_color"] .print-card {
-    border: 1pt solid #CBD5E1 !important;
+    border: 1pt solid #93C5FD !important;
     border-left: 3.5pt solid #0F766E !important;
     border-radius: 5pt !important;
   }
   html[data-print-template="premium_color"] .print-explanation {
     background: #EFF6FF !important;
-    border-color: #BFDBFE !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+    border-color: #93C5FD !important;
   }
   html[data-print-template="premium_color"] .rfv-sheet-header {
     border-bottom: 2.5pt solid #0F766E !important;
@@ -521,31 +547,40 @@ html.dark mark.search-hl {
     background: #ECFDF5 !important;
     color: #064E3B !important;
     border: 1pt solid #6EE7B7 !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
   }
   html[data-print-template="premium_color"] table thead tr {
-    background: #EFF6FF !important;
-    color: #1E3A8A !important;
+    background: #1E3A8A !important;
+    color: #FFFFFF !important;
     border-bottom: 1.5pt solid #1E3A8A !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+  }
+  html[data-print-template="premium_color"] table thead tr * {
+    color: #FFFFFF !important;
   }
 
-  /* === TEMPLATE 3: SIMPLE BLACK & WHITE (Ink Saver) === */
+  /* === TEMPLATE 3: SIMPLE BLACK & WHITE (Zero-Ink-Waste Pure White) === */
+  html[data-print-template="simple_bw"] body {
+    filter: grayscale(100%) !important;
+  }
+  html[data-print-template="simple_bw"] * {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
   html[data-print-template="simple_bw"] .rules-book-print,
-  html[data-print-template="simple_bw"] .print-card,
   html[data-print-template="simple_bw"] .rules-book-card,
+  html[data-print-template="simple_bw"] .print-card,
+  html[data-print-template="simple_bw"] .rfv-rule-card,
   html[data-print-template="simple_bw"] .rules-ex-grid,
   html[data-print-template="simple_bw"] .rules-book-banner,
   html[data-print-template="simple_bw"] .rules-mk-solid,
   html[data-print-template="simple_bw"] .rfv-badge,
   html[data-print-template="simple_bw"] .rfv-checklist,
+  html[data-print-template="simple_bw"] .rfv-formula,
+  html[data-print-template="simple_bw"] .rfv-trap,
   html[data-print-template="simple_bw"] table thead tr {
-    background: #FFFFFF !important;
-    color: #000000 !important;
     border-color: #666666 !important;
-    box-shadow: none !important;
   }
   html[data-print-template="simple_bw"] .rules-book-banner {
     border: 1pt solid #000000 !important;
@@ -554,9 +589,44 @@ html.dark mark.search-hl {
   html[data-print-template="simple_bw"] .rules-mk-solid {
     border: 1pt solid #000000 !important;
   }
-  html[data-print-template="simple_bw"] * {
-    color: #000000 !important;
-    background-image: none !important;
+
+  /* === BORDER OFF MODE: Clean divider + margin between rules (overrides all 3 templates) === */
+  html[data-print-borders="hide"] .rules-book-print {
+    border: none !important;
+    outline: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+  html[data-print-borders="hide"] .rules-book-card,
+  html[data-print-borders="hide"] .print-card,
+  html[data-print-borders="hide"] .rfv-rule-card {
+    border: none !important;
+    border-left: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: 0.75pt solid #94A3B8 !important;
+    outline: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 7pt !important;
+    padding-bottom: 9pt !important;
+    margin-top: 0 !important;
+    margin-bottom: 8pt !important;
+  }
+  html[data-print-borders="hide"] .print-card:last-child,
+  html[data-print-borders="hide"] .rules-book-card:last-child,
+  html[data-print-borders="hide"] .rfv-rule-card:last-child {
+    border-bottom: none !important;
+  }
+  html[data-print-borders="hide"] .rules-ex-grid,
+  html[data-print-borders="hide"] .print-explanation,
+  html[data-print-borders="hide"] .print-bangla,
+  html[data-print-borders="hide"] .rfv-formula,
+  html[data-print-borders="hide"] .rfv-trap {
+    border: none !important;
+    border-radius: 0 !important;
   }
 }
 

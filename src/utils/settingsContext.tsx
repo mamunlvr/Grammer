@@ -19,6 +19,8 @@ export interface AppSettings {
   printPageSize: PrintPageSize;
   printMargins: PrintMargins;
   printFontSize: PrintFontSize;
+  printFontPt: number;
+  printShowBorders: boolean;
   printShowExplanations: boolean;
   printShowBangla: boolean;
   printShowHeaderBanner: boolean;
@@ -30,11 +32,19 @@ export const DEFAULT_SETTINGS: AppSettings = {
   printPageSize: 'A4',
   printMargins: 'normal',
   printFontSize: 'medium',
+  printFontPt: 10.5,
+  printShowBorders: true,
   printShowExplanations: true,
   printShowBangla: true,
   printShowHeaderBanner: true,
   readingFontScale: 'normal',
 };
+
+export function clampPrintFontPt(val: number): number {
+  if (!Number.isFinite(val)) return 10.5;
+  const rounded = Math.round(val * 2) / 2;
+  return Math.min(16, Math.max(7, rounded));
+}
 
 export interface PrintTemplateOption {
   id: PrintTemplateId;
@@ -156,8 +166,12 @@ const SettingsContext = createContext<SettingsContextValue>({
 function applySettingsToDom(s: AppSettings) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
+  const fontPt = clampPrintFontPt(s.printFontPt);
+  const scale = Number((fontPt / 10.5).toFixed(3));
   root.setAttribute('data-print-template', s.printTemplate);
   root.setAttribute('data-print-font', s.printFontSize);
+  root.setAttribute('data-print-font-pt', String(fontPt));
+  root.setAttribute('data-print-borders', s.printShowBorders ? 'show' : 'hide');
   root.setAttribute('data-print-explanations', s.printShowExplanations ? 'show' : 'hide');
   root.setAttribute('data-print-bangla', s.printShowBangla ? 'show' : 'hide');
   root.setAttribute('data-print-banner', s.printShowHeaderBanner ? 'show' : 'hide');
@@ -171,7 +185,13 @@ function applySettingsToDom(s: AppSettings) {
     styleEl.id = 'dynamic-print-page-style';
     document.head.appendChild(styleEl);
   }
-  styleEl.textContent = `@media print { @page { size: ${pageSize}; margin: ${margin}; } }`;
+  styleEl.textContent = `
+    @media print {
+      @page { size: ${pageSize}; margin: ${margin}; }
+      html { font-size: ${fontPt}pt !important; }
+      #root { zoom: ${scale}; }
+    }
+  `;
 }
 
 /**
@@ -190,17 +210,20 @@ export function applyTemplateToIframe(win: Window | null | undefined, settings: 
       doc.head.appendChild(styleEl);
     }
     const pageSize = settings.printPageSize === 'Letter' ? 'letter portrait' : 'A4 portrait';
-    const fontScale =
-      settings.printFontSize === 'small'
-        ? '10.2pt'
-        : settings.printFontSize === 'large'
-          ? '12.4pt'
-          : '11.5pt';
+    const fontScale = `${clampPrintFontPt(settings.printFontPt)}pt`;
     const bannerCss = settings.printShowHeaderBanner ? '' : 'h1 { display: none !important; }';
+    const borderCss = settings.printShowBorders
+      ? ''
+      : `
+        .frame { border: none !important; outline: none !important; box-shadow: none !important; }
+        .ex { border: none !important; border-bottom: 0.75pt solid #94A3B8 !important; }
+        table, th, td { border-left: none !important; border-right: none !important; }
+      `;
 
     const colorCss =
       settings.printTemplate === 'premium_color'
         ? `
+          body { filter: none !important; }
           .frame { border-color: #1E3A8A !important; outline-color: #0F766E !important; }
           .folio { background: #1E3A8A !important; color: #FFFFFF !important; }
           h1 { background: linear-gradient(90deg, #1E3A8A 0%, #0F766E 100%) !important; color: #FFFFFF !important; border-radius: 3pt !important; }
@@ -217,29 +240,34 @@ export function applyTemplateToIframe(win: Window | null | undefined, settings: 
         `
         : settings.printTemplate === 'simple_bw'
           ? `
-            * { background: #FFFFFF !important; color: #000000 !important; box-shadow: none !important; }
-            .frame { border: 0.8pt solid #666666 !important; outline: none !important; }
+            body { filter: grayscale(100%) !important; background: #FFFFFF !important; }
+            * { background: #FFFFFF !important; background-color: #FFFFFF !important; background-image: none !important; color: #000000 !important; box-shadow: none !important; }
+            .frame { border: 0.75pt solid #666666 !important; outline: none !important; }
             .folio { background: #FFFFFF !important; color: #000000 !important; border: 0.7pt solid #666666 !important; border-bottom: 0 !important; }
-            h1 { background: #FFFFFF !important; color: #000000 !important; border: 1pt solid #333333 !important; }
+            h1 { background: #FFFFFF !important; color: #000000 !important; border: 1pt solid #000000 !important; }
             h2:before, h2:after { border-top: 1pt solid #666666 !important; }
-            h2 span { background: #FFFFFF !important; color: #000000 !important; border: 0.8pt solid #333333 !important; }
-            .mk { background: #FFFFFF !important; color: #000000 !important; border: 0.8pt solid #333333 !important; }
+            h2 span { background: #FFFFFF !important; color: #000000 !important; border: 0.8pt solid #000000 !important; }
+            .mk { background: #FFFFFF !important; color: #000000 !important; border: 0.8pt solid #000000 !important; }
             .ex { background: #FFFFFF !important; border-left: 1.5pt solid #666666 !important; }
             table, th, td { border-color: #666666 !important; }
             th { background: #FFFFFF !important; color: #000000 !important; font-weight: 700 !important; }
           `
           : `
+            body { filter: grayscale(100%) contrast(1.06) !important; }
             .frame { border: 1.6pt solid #000000 !important; outline: 0.5pt solid #000000 !important; }
             .folio { background: #000000 !important; color: #FFFFFF !important; }
             h1 { background: #000000 !important; color: #FFFFFF !important; }
+            h2:before, h2:after { border-top-color: #000000 !important; }
             h2 span { background: #000000 !important; color: #FFFFFF !important; }
+            h3 { border-bottom-color: #000000 !important; color: #000000 !important; }
             .mk { background: #000000 !important; color: #FFFFFF !important; }
             .ex { background: #F2F2F2 !important; border-left: 2.4pt solid #000000 !important; }
+            table, th, td { border-color: #333333 !important; }
             th { background: #000000 !important; color: #FFFFFF !important; }
             tbody tr:nth-child(even) { background: #F0F0F0 !important; }
           `;
 
-    styleEl.textContent = `@media print { @page { size: ${pageSize}; margin: 0; } * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .body { font-size: ${fontScale} !important; } ${bannerCss} ${colorCss} }`;
+    styleEl.textContent = `@media print { @page { size: ${pageSize}; margin: 0; } * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .body { font-size: ${fontScale} !important; } ${bannerCss} ${colorCss} ${borderCss} }`;
   } catch {
     // ignore cross-origin restrictions if any
   }
@@ -252,7 +280,19 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return DEFAULT_SETTINGS;
       const parsed = JSON.parse(raw) as Partial<AppSettings>;
-      return { ...DEFAULT_SETTINGS, ...parsed };
+      const migratedPt =
+        typeof parsed.printFontPt === 'number'
+          ? clampPrintFontPt(parsed.printFontPt)
+          : parsed.printFontSize === 'small'
+            ? 8.5
+            : parsed.printFontSize === 'large'
+              ? 12.5
+              : DEFAULT_SETTINGS.printFontPt;
+      return {
+        ...DEFAULT_SETTINGS,
+        ...parsed,
+        printFontPt: migratedPt,
+      };
     } catch {
       return DEFAULT_SETTINGS;
     }
@@ -269,7 +309,18 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [settings]);
 
   const updateSettings = useCallback((partial: Partial<AppSettings>) => {
-    setSettings((prev) => ({ ...prev, ...partial }));
+    setSettings((prev) => {
+      const next: AppSettings = { ...prev, ...partial };
+      if (partial.printFontPt !== undefined) {
+        next.printFontPt = clampPrintFontPt(partial.printFontPt);
+        next.printFontSize =
+          next.printFontPt <= 9.25 ? 'small' : next.printFontPt >= 12 ? 'large' : 'medium';
+      } else if (partial.printFontSize !== undefined) {
+        next.printFontPt =
+          partial.printFontSize === 'small' ? 8.5 : partial.printFontSize === 'large' ? 12.5 : 10.5;
+      }
+      return next;
+    });
   }, []);
 
   const resetSettings = useCallback(() => {

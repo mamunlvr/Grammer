@@ -413,9 +413,9 @@ export function TopicRulesBook({
                             <span className="font-bold underline decoration-1 underline-offset-4 mr-1.5 text-[#0F172A]">
                               {highlightText(group.title, filterText)}:
                             </span>
-                            <span>{highlightText(group.summaryBn, filterText)}</span>
+                            <span className="print-explanation">{highlightText(group.summaryBn, filterText)}</span>
                             {group.whyBn && group.whyBn !== group.summaryBn ? (
-                              <span className="text-[#334155]"> ({highlightText(group.whyBn, filterText)})</span>
+                              <span className="print-explanation text-[#334155]"> ({highlightText(group.whyBn, filterText)})</span>
                             ) : null}
                           </div>
 
@@ -443,7 +443,7 @@ export function TopicRulesBook({
                         ) : null}
 
                         {group.trapBn ? (
-                          <div className="flex items-start gap-2 text-[14.5px] text-[#334155] bg-[#FFFBEB]/70 border border-[#FDE68A] rounded px-3 py-1.5">
+                          <div className="print-explanation flex items-start gap-2 text-[14.5px] text-[#334155] bg-[#FFFBEB]/70 border border-[#FDE68A] rounded px-3 py-1.5">
                             <span className="font-bold text-[#92400E] shrink-0">★</span>
                             <span>
                               <strong className="text-[#92400E]">সাবধান: </strong>

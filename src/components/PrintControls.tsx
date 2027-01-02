@@ -216,36 +216,72 @@ export function PrintTemplateButton({
             })}
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-1.5 border-t border-[#EEF0F3] dark:border-[#253347] text-[12px]">
-            <label className="inline-flex items-center gap-1.5 text-[#334155] dark:text-[#CBD5E1] cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={settings.printShowBangla}
-                onChange={(e) => updateSettings({ printShowBangla: e.target.checked })}
-                className="accent-[#1E3A8A]"
-              />
-              <span>বাংলা অর্থ</span>
-            </label>
-            <label className="inline-flex items-center gap-1.5 text-[#334155] dark:text-[#CBD5E1] cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={settings.printShowExplanations}
-                onChange={(e) => updateSettings({ printShowExplanations: e.target.checked })}
-                className="accent-[#1E3A8A]"
-              />
-              <span>ব্যাখ্যা</span>
-            </label>
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                openSettings();
-              }}
-              className="inline-flex items-center gap-1 text-[#1E3A8A] dark:text-blue-400 font-semibold hover:underline cursor-pointer"
-            >
-              <Settings className="w-3.5 h-3.5" />
-              <span>সেটিংস</span>
-            </button>
+          <div className="space-y-2 pt-1.5 border-t border-[#EEF0F3] dark:border-[#253347] text-[12px]">
+            <div className="grid grid-cols-3 gap-1.5">
+              <label className="inline-flex items-center gap-1 text-[#334155] dark:text-[#CBD5E1] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={settings.printShowBangla}
+                  onChange={(e) => updateSettings({ printShowBangla: e.target.checked })}
+                  className="accent-[#1E3A8A]"
+                />
+                <span>বাংলা অর্থ</span>
+              </label>
+              <label className="inline-flex items-center gap-1 text-[#334155] dark:text-[#CBD5E1] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={settings.printShowExplanations}
+                  onChange={(e) => updateSettings({ printShowExplanations: e.target.checked })}
+                  className="accent-[#1E3A8A]"
+                />
+                <span>ব্যাখ্যা</span>
+              </label>
+              <label className="inline-flex items-center gap-1 text-[#334155] dark:text-[#CBD5E1] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={settings.printShowBorders}
+                  onChange={(e) => updateSettings({ printShowBorders: e.target.checked })}
+                  className="accent-[#1E3A8A]"
+                />
+                <span>বর্ডার</span>
+              </label>
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1.5">
+                <span className="text-[#475569] dark:text-[#94A3B8] font-medium">ফন্ট:</span>
+                <button
+                  type="button"
+                  onClick={() => updateSettings({ printFontPt: Math.max(7, settings.printFontPt - 0.5) })}
+                  className="w-6 h-6 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FAFAF8] dark:bg-[#111827] text-[#0F172A] dark:text-white font-bold leading-none cursor-pointer"
+                  aria-label="প্রিন্ট ফন্ট ছোট করুন"
+                >
+                  −
+                </button>
+                <span className="font-en font-bold text-[#0F172A] dark:text-white tabular-nums min-w-[38px] text-center">
+                  {settings.printFontPt}pt
+                </span>
+                <button
+                  type="button"
+                  onClick={() => updateSettings({ printFontPt: Math.min(16, settings.printFontPt + 0.5) })}
+                  className="w-6 h-6 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FAFAF8] dark:bg-[#111827] text-[#0F172A] dark:text-white font-bold leading-none cursor-pointer"
+                  aria-label="প্রিন্ট ফন্ট বড় করুন"
+                >
+                  +
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  openSettings();
+                }}
+                className="inline-flex items-center gap-1 text-[#1E3A8A] dark:text-blue-400 font-semibold hover:underline cursor-pointer"
+              >
+                <Settings className="w-3.5 h-3.5" />
+                <span>সেটিংস</span>
+              </button>
+            </div>
           </div>
 
           <button

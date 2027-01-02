@@ -188,7 +188,7 @@ function RuleBookEntry({
                 {highlightText(item.titleUnderline, searchQuery)}:
               </span>
             ) : null}
-            <span>{highlightText(item.bodyBn, searchQuery)}</span>
+            <span className="print-explanation">{highlightText(item.bodyBn, searchQuery)}</span>
           </div>
 
           <div className="no-print flex items-center gap-1.5 shrink-0">
@@ -215,7 +215,7 @@ function RuleBookEntry({
         ) : null}
 
         {item.extraNoteBn ? (
-          <div className="flex items-start gap-2 text-[14.5px] text-[#334155] bg-[#FFFBEB]/70 border border-[#FDE68A] rounded px-3 py-1.5">
+          <div className="print-explanation flex items-start gap-2 text-[14.5px] text-[#334155] bg-[#FFFBEB]/70 border border-[#FDE68A] rounded px-3 py-1.5">
             <span className="font-bold text-[#92400E] shrink-0">★</span>
             <span>{highlightText(item.extraNoteBn, searchQuery)}</span>
           </div>

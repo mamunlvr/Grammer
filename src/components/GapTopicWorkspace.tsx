@@ -998,20 +998,20 @@ export function GapTopicWorkspace({
                       ? renderQuestionText(line.questionText, line.blankLabel, line.trigger, t, line.prevSentence)
                       : renderAnswerText(line.questionText, line.answerText, line.blankLabel, line.answer, t)}
                   </p>
-                  <p className="text-[16px] leading-[1.72] text-[#334155]">
+                  <p className="print-bangla text-[16px] leading-[1.72] text-[#334155]">
                     <span className="font-bold text-[#64748B] text-[14.5px] mr-1.5">বাংলা অর্থ:</span>
                     {lineHidden ? line.questionBn : line.answerBn}
                   </p>
 
                   {!lineHidden && line.noteBn ? (
-                    <div className="rounded-md border border-[#FDE68A] bg-[#FEFCE8]/85 px-3 py-2 flex items-start gap-2 text-[14px] text-[#713F12]">
+                    <div className="print-explanation rounded-md border border-[#FDE68A] bg-[#FEFCE8]/85 px-3 py-2 flex items-start gap-2 text-[14px] text-[#713F12]">
                       <Info className="w-4 h-4 shrink-0 mt-[3px]" />
                       <span>{line.noteBn}</span>
                     </div>
                   ) : null}
 
                   {!lineHidden ? (
-                    <div className={`rounded-md border ${t.accentSoftBorder} ${t.accentSoftBg} px-3.5 py-2.5 space-y-1.5`}>
+                    <div className={`print-explanation rounded-md border ${t.accentSoftBorder} ${t.accentSoftBg} px-3.5 py-2.5 space-y-1.5`}>
                       {rule ? (
                         <div className={`flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b ${t.accentSoftBorder}`}>
                           <div className="text-[13.5px] leading-snug min-w-0">

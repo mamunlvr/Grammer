@@ -321,7 +321,7 @@ export function FavoritesModal({ isOpen, onClose, onJumpToRule }: FavoritesModal
                       </div>
                     ) : null}
                     {item.summaryBn ? (
-                      <p className="text-[15px] text-[#334155] dark:text-[#CBD5E1] leading-[1.7]">
+                      <p className="print-explanation text-[15px] text-[#334155] dark:text-[#CBD5E1] leading-[1.7]">
                         {item.summaryBn}
                       </p>
                     ) : null}
